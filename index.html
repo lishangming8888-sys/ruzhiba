@@ -1,0 +1,1727 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>入职吧 · 大学生求职助手</title>
+<style>
+:root{
+--bg:#f5f8f6;--card:#fff;--ink:#14231d;--muted:#5d7066;--line:#dfe9e2;
+--teal:#0b7a63;--teal-deep:#07503f;--teal-soft:#e1f3ec;--amber:#f59e0b;--amber-soft:#fdf0d7;
+--red:#c2410c;--red-soft:#fdeee4;--blue:#1d5fae;--blue-soft:#e4eef9;--violet:#6d4fc2;--violet-soft:#ece7fa;
+--shadow:0 2px 16px rgba(7,80,63,.07);--radius:18px;
+}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0d1512;--card:#16211c;--ink:#e8f1ec;--muted:#9db3a8;--line:#26362e;
+--teal:#2fbf9f;--teal-deep:#7fe3cb;--teal-soft:#14352c;--amber:#fbbf24;--amber-soft:#3a2d10;
+--red:#fb923c;--red-soft:#3a2412;--blue:#7db3ec;--blue-soft:#16283d;--violet:#b7a3f0;--violet-soft:#2a2145;--shadow:none;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+font-size:15.5px;line-height:1.65;
+padding-bottom:calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:42px;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(135deg,var(--teal-deep),var(--teal) 75%);color:#fff;padding:26px 0 24px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#06231d,#0b4a3d 75%);color:#eafff7}}
+.hero h1{font-weight:900;
+font-size:clamp(30px,6vw,44px);line-height:1.15;margin:0 0 8px;letter-spacing:.02em}
+.hero h1 .hl{color:var(--amber)}
+.hero p{margin:0;opacity:.93;max-width:680px;font-size:15px}
+.notice{margin:16px 0 0;background:var(--amber-soft);border:1px solid var(--amber);
+border-radius:var(--radius);padding:13px 16px;font-size:14px}
+.notice b{color:var(--red)} .notice p{margin:4px 0}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px}
+.tabs-inner{display:flex;gap:7px;flex-wrap:wrap}
+.tab{flex:1 1 auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+padding:8px 8px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.tab.active{color:#06231d}}
+section.panel{display:none;padding:6px 0 30px}
+section.panel.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+box-shadow:var(--shadow);padding:20px;margin:0 0 16px}
+.card h2{margin:0 0 4px;font-size:20px}
+.card h3{margin:20px 0 8px;font-size:16px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+label.f{display:block;font-size:13.5px;font-weight:700;margin-bottom:12px}
+label.f span{display:block;margin-bottom:5px}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=url],input[type=number],input[type=tel],input[type=email],input[type=date],select,textarea{
+width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);
+padding:11px 13px;min-height:44px}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+textarea.tall{min-height:150px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.btn{border:none;border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px;
+background:var(--teal);color:#fff;display:inline-flex;align-items:center;gap:6px;justify-content:center;text-decoration:none}
+@media (prefers-color-scheme:dark){.btn{color:#06231d}}
+.btn.amber{background:var(--amber);color:#3a2703}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.small{padding:7px 15px;min-height:38px;font-size:13.5px}
+.btn.big{width:100%;padding:15px 22px;font-size:16.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spacer{flex:1}
+.tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:700}
+.tag.ok{background:var(--teal-soft);color:var(--teal-deep)}
+.tag.miss{background:var(--red-soft);color:var(--red)}
+.tag.info{background:var(--blue-soft);color:var(--blue)}
+.tag.warn{background:var(--amber-soft);color:#92600a}
+.tag.violet{background:var(--violet-soft);color:var(--violet)}
+@media (prefers-color-scheme:dark){.tag.warn{color:var(--amber)}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+pre.out{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);
+border-radius:12px;padding:14px;font-family:inherit;font-size:14.5px;line-height:1.75;margin:10px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);
+bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+background:var(--ink);color:var(--bg);padding:11px 22px;border-radius:999px;font-weight:700;font-size:14px;
+opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:5px 0}
+/* dashboard */
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:640px){.overview{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+.ov{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+box-shadow:var(--shadow);padding:16px 12px;text-align:center}
+.ov b{display:block;font-size:clamp(21px,5vw,30px);line-height:1.15;color:var(--teal-deep)}
+.ov span{font-size:12.5px;color:var(--muted)}
+.ov .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:9px}
+.ov .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .4s}
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.entries{grid-template-columns:repeat(2,1fr)}}
+.entry{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+box-shadow:var(--shadow);padding:18px 16px;min-height:132px;display:flex;flex-direction:column;gap:4px}
+.entry:hover{border-color:var(--teal)}
+.entry .ic{font-size:27px;line-height:1}
+.entry b{font-size:17px}
+.entry small{color:var(--muted);font-size:13px;line-height:1.5}
+.entry .step{font-size:12px;font-weight:900;color:var(--amber);letter-spacing:.08em}
+.flowline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:13.5px;margin:14px 2px 0}
+.flowline b{color:var(--teal-deep)}
+/* score */
+.score-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score-ring{width:118px;height:118px;border-radius:50%;flex:none;display:grid;place-items:center;
+background:conic-gradient(var(--teal) calc(var(--p)*1%),var(--line) 0)}
+.score-ring i{width:92px;height:92px;border-radius:50%;background:var(--card);display:grid;place-items:center;
+font-style:normal;font-weight:900;font-size:28px}
+.score-ring i small{font-size:13px;color:var(--muted);font-weight:500}
+/* queue / versions / platforms */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:640px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.2}.stat span{font-size:12.5px;color:var(--muted)}
+.progress{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:999px;transition:width .4s}
+.job{border:1.5px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;background:var(--card)}
+.job.done{opacity:.72}
+.job-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.job-head b{font-size:16.5px}.job-meta{color:var(--muted);font-size:13.5px}
+.job .greet{background:var(--teal-soft);border-radius:10px;padding:10px 13px;font-size:14px;margin:10px 0}
+.job-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.job-actions select{width:auto;min-height:38px;padding:6px 10px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;border:1.5px dashed var(--line);border-radius:14px}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:720px){.platforms{grid-template-columns:repeat(2,1fr)}}
+.plat{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);
+border-radius:14px;padding:16px;background:var(--bg)}
+.plat:hover{border-color:var(--teal)}
+.plat b{font-size:16.5px;display:block}.plat small{color:var(--muted);font-size:13px}
+.plat .go{color:var(--teal);font-weight:900;font-size:13.5px;margin-top:8px;display:block}
+/* quiz */
+.cat-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cat{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 15px;font-weight:700;font-size:14px}
+.cat.active{background:var(--amber);border-color:var(--amber);color:#3a2703}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;background:var(--card)}
+.qmeta{font-size:12.5px;color:var(--muted);margin-bottom:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.q p{margin:0 0 10px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);
+border-radius:10px;padding:11px 14px;margin:7px 0;font-size:14.5px}
+.opt.right{border-color:var(--teal);background:var(--teal-soft);font-weight:700}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.picked{border-color:var(--blue);background:var(--blue-soft);font-weight:700}
+.explain{display:none;background:var(--blue-soft);border-radius:10px;padding:10px 13px;font-size:14px;margin-top:9px}
+.explain.show{display:block}
+.fav{margin-left:auto;border:1.5px solid var(--line);background:var(--card);border-radius:999px;
+padding:3px 13px;font-size:13px;font-weight:700;min-height:32px;color:var(--muted)}
+.fav.on{background:var(--amber-soft);border-color:var(--amber);color:#92600a}
+.timer{font-size:22px;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+/* ats */
+.ats{list-style:none;margin:10px 0;padding:0}
+.ats li{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg);font-size:14.5px}
+.ats .mark{flex:none;font-weight:900}
+.ats small{display:block;color:var(--muted)}
+.res{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.res b{font-size:15.5px}.res a{color:var(--teal);font-weight:700;word-break:break-all}
+.res p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+/* guide / interview / calendar */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.guide-grid{grid-template-columns:1fr}}
+.guide-box{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.guide-box h3{margin:0 0 8px}
+.guide-box ul{margin:6px 0;padding-left:19px}.guide-box li{margin:6px 0;font-size:14.5px}
+.steps{list-style:none;margin:10px 0;padding:0;counter-reset:st}
+.steps li{counter-increment:st;display:flex;gap:12px;padding:11px 4px;border-bottom:1px dashed var(--line);font-size:14.5px}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;
+background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center;font-size:13px;margin-top:1px}
+@media (prefers-color-scheme:dark){.steps li::before{color:#06231d}}
+.steps small{display:block;color:var(--muted)}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.months{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.months{grid-template-columns:repeat(2,1fr)}}
+.month{border:1.5px solid var(--line);border-radius:14px;padding:13px;background:var(--bg)}
+.month.now{border-color:var(--amber);background:var(--amber-soft)}
+.month b{font-size:16px}
+.month p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+.deadline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1.5px solid var(--line);
+border-radius:14px;padding:13px 15px;margin-bottom:10px;background:var(--card)}
+.deadline.done{opacity:.6}
+.deadline .grow{flex:1;min-width:160px}
+.deadline small{color:var(--muted);display:block}
+.iv-q{font-size:19px;font-weight:900;line-height:1.5;margin:6px 0 4px}
+.check-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.check-btn{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;
+padding:7px 15px;font-weight:700;font-size:13.5px;color:var(--muted);min-height:38px}
+.check-btn.on{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-deep)}
+/* 公司资料库 */
+.comp-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.comp-tools .searchbox{flex:1;min-width:220px}
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:960px){.comp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.comp-grid{grid-template-columns:1fr}}
+.comp-card{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--card);
+display:flex;flex-direction:column;gap:10px}
+.comp-card:hover{border-color:var(--teal)}
+.comp-head{display:flex;gap:13px;align-items:center}
+.logo-mark{width:58px;height:58px;flex:none;border-radius:16px;display:grid;place-items:center;
+color:#fff;font-size:27px;font-weight:900;letter-spacing:.02em;
+box-shadow:inset 0 -10px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.comp-head b{font-size:17.5px;line-height:1.3;display:block}
+.comp-head .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.comp-intro{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.comp-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px;margin:0}
+.comp-meta dt{color:var(--muted);white-space:nowrap}
+.comp-meta dd{margin:0;font-weight:600}
+.comp-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.comp-actions input{flex:1;min-width:130px;min-height:40px;padding:8px 11px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 26px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>找岗位、改简历、海投<span class="hl">不慌</span>，入职吧！</h1>
+<p>给应届生和在校生的一站式求职助手：72 家校招热门雇主资料库、找岗位、粘贴 JD 自动算匹配度、按岗位改简历，批量准备打招呼语逐个确认发送，还有 150 道大厂笔试模拟题、模拟面试和校招时间表。</p>
+</div></header>
+
+<div class="wrap">
+<nav class="tabs" aria-label="功能"><div class="tabs-inner">
+<button class="tab active" data-tab="home">🏠 工作台</button>
+<button class="tab" data-tab="search">🔍 找岗位</button>
+<button class="tab" data-tab="companies">🏢 公司资料库</button>
+<button class="tab" data-tab="resume">📄 我的简历</button>
+<button class="tab" data-tab="match">🎯 JD匹配</button>
+<button class="tab" data-tab="queue">🚀 海投队列</button>
+<button class="tab" data-tab="quiz">✏️ 大厂练习</button>
+<button class="tab" data-tab="interview">🎤 模拟面试</button>
+<button class="tab" data-tab="calendar">📅 校招时间表</button>
+<button class="tab" data-tab="guide">🧭 避坑指南</button>
+</div></nav>
+
+<!-- ============ 工作台 ============ -->
+<section class="panel show" id="panel-home">
+<div class="overview">
+<div class="ov"><b id="ov-today">0/30</b><span>今日投递进度</span><div class="bar"><i id="ov-today-bar" style="width:0%"></i></div></div>
+<div class="ov"><b id="ov-score">—</b><span>岗位匹配平均分</span><div class="bar"><i id="ov-score-bar" style="width:0%"></i></div></div>
+<div class="ov"><b id="ov-quiz">—</b><span>练习正确率</span><div class="bar"><i id="ov-quiz-bar" style="width:0%"></i></div></div>
+</div>
+<div class="entries">
+<button class="entry" data-go="search"><span class="step">STEP 1</span><span class="ic">🔍</span><b>找岗位</b><small>一键搜 BOSS直聘、智联、拉勾、牛客、实习僧等平台在招岗位</small></button>
+<button class="entry" data-go="companies"><span class="step">STEP 2</span><span class="ic">🏢</span><b>公司资料库</b><small>72 家校招热门雇主：央国企、银行、互联网、制造、外企、事业单位，一键入队</small></button>
+<button class="entry" data-go="resume"><span class="step">STEP 3</span><span class="ic">📄</span><b>我的简历</b><small>填一次简历，STAR 量化改写、ATS 自查、一岗一版管理</small></button>
+<button class="entry" data-go="match"><span class="step">STEP 4</span><span class="ic">🎯</span><b>JD匹配优化</b><small>粘贴岗位 JD，算匹配分、找缺失关键词、生成定制要点</small></button>
+<button class="entry" data-go="queue"><span class="step">STEP 5</span><span class="ic">🚀</span><b>海投队列</b><small>批量备好打招呼语，逐个确认发送，跟踪面试与 Offer</small></button>
+<button class="entry" data-go="quiz"><span class="step">STEP 6</span><span class="ic">✏️</span><b>大厂练习</b><small>150 道原创模拟题：行测、编程、产品运营、HR 面试，随机组卷</small></button>
+<button class="entry" data-go="interview"><span class="step">STEP 7</span><span class="ic">🎤</span><b>模拟面试</b><small>HR / 技术 / 产品常见问题，打字作答，看框架要点自评</small></button>
+<button class="entry" data-go="calendar"><span class="step">STEP 8</span><span class="ic">📅</span><b>校招时间表</b><small>秋招、春招、实习关键月份，添加自己的截止日期提醒</small></button>
+<button class="entry" data-go="guide"><span class="step">STEP 9</span><span class="ic">🧭</span><b>避坑指南</b><small>校招流程、求职避坑、防诈骗提醒，投递前先看一遍</small></button>
+</div>
+<p class="flowline"><b>一条龙：</b>找岗位 → 挑公司 → 填简历 → 对 JD 改一版 → 进队列逐个投 → 刷题 → 模拟面试 → 盯紧截止日期</p>
+<div class="notice" role="note">
+<p><b>先说清规矩：</b>入职吧不代登录你的招聘平台账号、不绕验证码、不自动刷投，也不抓取各招聘网站数据。用自动沟通脚本批量开聊违反招聘平台用户协议，有账号被限制甚至封禁的风险。</p>
+<p>这里的方式是<b>「聚合搜索 + 批量准备 + 逐个确认发送」</b>：搜索结果在原平台打开，打招呼语先批量生成好，你复制后到原平台自己点发送。建议每天沟通 30–50 个以内，质量比数量重要，也更安全。</p>
+<p>你的简历和投递记录只在本页内处理，<b>不上传任何服务器</b>。关闭页面前请用「导出」保存，下次打开导入即可恢复。</p>
+</div>
+<div class="card" style="margin-top:16px">
+<h2>我的求职概览</h2>
+<p class="sub" id="home-summary">队列里还没有岗位，先去「找岗位」搜一搜吧。</p>
+<div class="row">
+<button class="btn" data-go="search">开始找岗位</button>
+<button class="btn ghost" data-go="quiz">先刷几道题</button>
+<span class="spacer"></span>
+<button class="btn ghost small" id="btn-export-all2">导出全部数据 JSON</button>
+</div>
+</div>
+</section>
+
+<!-- ============ 找岗位 ============ -->
+<section class="panel" id="panel-search">
+<div class="card">
+<h2>找岗位：全平台一键搜</h2>
+<p class="sub">输入关键词，生成各招聘平台的搜索结果页，在新窗口打开。入职吧<b>不抓取</b>各招聘网站的数据（无授权抓取违反其协议），这里是聚合搜索入口：岗位信息以原平台页面为准，看中的岗位用下方「一键入队」加进海投队列。</p>
+<div class="grid3">
+<label class="f"><span>关键词 * <small>职位或公司</small></span><input type="text" id="s-kw" value="前端开发" placeholder="如：产品运营 / 字节跳动"></label>
+<label class="f"><span>城市</span><input type="text" id="s-city" value="广州" placeholder="如：深圳"></label>
+<label class="f"><span>类型</span><select id="s-type"><option>校招</option><option selected>实习</option><option>社招</option><option>不限</option></select></label>
+</div>
+<button class="btn big" id="btn-gen-search">生成各平台搜索链接</button>
+<div id="search-out" hidden>
+<h3>点开去原平台看在招岗位（新窗口）</h3>
+<div class="platforms" id="platform-list"></div>
+<p class="sub" style="margin-top:12px">小提示：打开后可在平台内再用学历、经验、薪资等筛选缩小范围；校招季优先看牛客校招和企业官网，实习优先看实习僧和 BOSS直聘。</p>
+</div>
+</div>
+<div class="card">
+<h2>看中的岗位，一键入队 + 自动匹配</h2>
+<p class="sub">在搜索结果里看到合适的岗位，把公司、职位、链接粘贴进来；再粘贴 JD 全文，会自动算出与你简历的匹配分并生成打招呼语，一起进海投队列。</p>
+<div class="grid2">
+<label class="f"><span>公司 *</span><input type="text" id="s-company" placeholder="公司名称"></label>
+<label class="f"><span>职位 *</span><input type="text" id="s-title" placeholder="职位名称"></label>
+</div>
+<label class="f"><span>岗位链接</span><input type="url" id="s-url" placeholder="粘贴原岗位页面地址"></label>
+<label class="f"><span>岗位 JD <small>可选，粘贴后自动算匹配分</small></span>
+<textarea id="s-jd" placeholder="把职位描述粘贴到这里……"></textarea></label>
+<div class="row">
+<button class="btn amber" id="btn-search-to-queue">加入海投队列</button>
+<button class="btn ghost" id="btn-search-to-match">先去 JD匹配 详细分析</button>
+</div>
+<p class="sub" id="search-queue-result" style="margin-top:12px;font-weight:700"></p>
+</div>
+</section>
+
+<!-- ============ 公司资料库 ============ -->
+<section class="panel" id="panel-companies">
+<div class="card">
+<h2>公司资料库：72 家校招热门雇主</h2>
+<p class="sub">央国企、银行金融、互联网大厂、民企制造、外企、事业单位六大类，每类 12 家。卡片左上角是<b>首字 + 品牌色</b>的标识块，方便一眼认出公司（示意标识，非官方 Logo）。批次为通用节奏，<b>具体岗位、薪资与截止日期以各公司官方招聘公告为准</b>，这里不编造。看中哪家，填上意向职位一键加入海投队列；也可以先去各平台搜它在招的岗位。</p>
+<div class="comp-tools">
+<input type="text" class="searchbox" id="comp-search" placeholder="搜公司名、行业、城市或专业，如：银行 / 深圳 / 计算机" aria-label="搜索公司">
+<button class="btn ghost small" id="comp-clear">清空筛选</button>
+<span class="tag info" id="comp-count"></span>
+</div>
+<div class="cat-row" id="comp-cats" style="margin-bottom:16px"></div>
+<div class="comp-grid" id="comp-grid"></div>
+<div class="empty" id="comp-empty" hidden>没有符合条件的公司，换个关键词或分类试试。</div>
+</div>
+</section>
+
+<!-- ============ 简历 ============ -->
+<section class="panel" id="panel-resume">
+<div class="card">
+<h2>我的简历</h2>
+<p class="sub">下面预填了一份<b>示例简历</b>方便先试功能，改成你自己的即可。写得越具体，匹配和打招呼语越准。没有的经历不要编——所有改写功能只重组和突出你已有的内容，数字留空让你自己填。</p>
+<div class="grid2">
+<label class="f"><span>姓名</span><input type="text" id="r-name" value="李小明"></label>
+<label class="f"><span>求职意向</span><input type="text" id="r-target" value="前端开发实习生"></label>
+<label class="f"><span>学校 / 专业 / 毕业年份</span><input type="text" id="r-edu" value="华南理工大学 · 计算机科学与技术 · 2027届"></label>
+<label class="f"><span>意向城市</span><input type="text" id="r-city" value="广州 / 深圳"></label>
+<label class="f"><span>手机号</span><input type="tel" id="r-phone" placeholder="如：138****0000"></label>
+<label class="f"><span>邮箱</span><input type="email" id="r-email" placeholder="如：name@qq.com"></label>
+</div>
+<label class="f"><span>技能 <small>用逗号分隔，如：JavaScript, Vue, Python, Excel</small></span>
+<textarea id="r-skills">JavaScript, HTML, CSS, Vue, Git, Python, Excel, 数据分析</textarea></label>
+<label class="f"><span>实习 / 工作经历 <small>每段一行：公司 · 职位 · 做了什么 · 结果（尽量带数字）</small></span>
+<textarea id="r-intern" class="tall">校内创新实验室 · 前端开发 · 用 Vue 开发社团活动报名小程序，服务 3000+ 在校生，页面加载速度优化 40%
+某电商公司 · 运营实习生 · 负责商品上架与数据整理，用 Excel 做周报，协助提升店铺转化率</textarea></label>
+<label class="f"><span>项目经历 <small>课程项目、竞赛、个人作品都算</small></span>
+<textarea id="r-projects" class="tall">校园二手交易平台（课程项目）：负责前端页面与接口联调，3 人小组获课程优秀项目
+数据分析小项目：用 Python 清洗并分析公开销售数据，输出可视化报告</textarea></label>
+<label class="f"><span>自我评价 / 其他 <small>证书、奖项、语言等</small></span>
+<textarea id="r-self">CET-6，校级奖学金。学习能力强，能快速上手新工具，做事细致有耐心。</textarea></label>
+<div class="row">
+<button class="btn" id="btn-gen-resume">生成简历文本</button>
+<button class="btn ghost" id="btn-ats">ATS 友好校验</button>
+<button class="btn ghost" id="btn-clear-resume">清空重填</button>
+<span class="spacer"></span>
+<button class="btn ghost small" id="btn-export-all">导出全部数据 JSON</button>
+<label class="btn ghost small" style="cursor:pointer">导入 JSON<input type="file" id="import-file" accept=".json,application/json" hidden></label>
+</div>
+<div id="resume-out" hidden>
+<h3>简历文本（可复制到招聘平台）</h3>
+<pre class="out" id="resume-text"></pre>
+<div class="row">
+<button class="btn amber" data-copy="resume-text">复制简历文本</button>
+<button class="btn ghost" id="btn-download-resume">下载 .txt</button>
+</div>
+</div>
+<div id="ats-out" hidden>
+<h3>ATS 友好校验清单</h3>
+<p class="sub">大公司常用 ATS 系统先机筛简历：关键词对不上、格式太花哨、联系方式缺失都会被刷掉。逐项自查：</p>
+<ul class="ats" id="ats-list"></ul>
+</div>
+</div>
+
+<div class="card">
+<h2>STAR 量化改写助手</h2>
+<p class="sub">把一条平淡的经历，按「情境 Situation → 任务 Task → 行动 Action → 结果 Result」拆开填，生成量化表述。<b>数字不会替你编</b>——留空的地方生成时会用「___」占位，你填真实数字。</p>
+<label class="f"><span>原来的表述 <small>如：负责社团公众号运营</small></span>
+<input type="text" id="star-raw" placeholder="把你简历里的一句话粘贴进来"></label>
+<div class="grid2">
+<label class="f"><span>S 情境 <small>当时什么背景/问题</small></span><input type="text" id="star-s" placeholder="如：社团公众号阅读量长期低迷"></label>
+<label class="f"><span>T 任务 <small>你负责什么、目标是什么</small></span><input type="text" id="star-t" placeholder="如：负责内容运营，提升阅读量"></label>
+<label class="f"><span>A 行动 <small>你具体做了什么、用了什么方法</small></span><input type="text" id="star-a" placeholder="如：策划选题日历，每周推文并做标题 A/B 测试"></label>
+<label class="f"><span>R 结果 <small>带来了什么变化</small></span><input type="text" id="star-r" placeholder="如：阅读量明显提升，粉丝增长"></label>
+</div>
+<div class="grid2">
+<label class="f"><span>量化数字 <small>真实数字，如：阅读量从 200 涨到 1500；没有就留空</small></span>
+<input type="text" id="star-num" placeholder="留空则生成 ___ 占位提醒你补"></label>
+<label class="f"><span>用到的技能/工具 <small>如：Excel、秀米、数据分析</small></span>
+<input type="text" id="star-skill" placeholder="如：Excel 数据分析"></label>
+</div>
+<button class="btn" id="btn-star">生成量化表述</button>
+<div id="star-out" hidden>
+<h3>改写结果（三种长度，挑合适的）</h3>
+<pre class="out" id="star-text"></pre>
+<div class="row">
+<button class="btn amber" data-copy="star-text">复制改写结果</button>
+<button class="btn ghost" id="btn-star-to-resume">把简洁版追加到项目经历</button>
+</div>
+<p class="sub" style="margin-top:10px">想不起数字？想想规模（服务多少人）、频次（每周几篇）、排名（第几名）、交付物（做了几份报告）——这些都是真实可写的量化。</p>
+</div>
+</div>
+
+<div class="card">
+<h2>一岗一版：我的简历版本库</h2>
+<p class="sub">每次在「JD匹配」分析一个岗位，都会自动为该岗位保存一个定制版本要点。投不同岗位用不同版本，点开查看、复制使用。</p>
+<div id="version-list"></div>
+</div>
+</section>
+
+<!-- ============ 匹配 ============ -->
+<section class="panel" id="panel-match">
+<div class="card">
+<h2>JD匹配优化：这份 JD，我差在哪？</h2>
+<p class="sub">把招聘页面上的职位描述整段粘贴进来，自动提取关键词、算匹配度、给修改建议，并生成该岗位专属的简历版本（一岗一版）和打招呼语。先点一个示例 JD 试试。</p>
+<div class="row" style="margin-bottom:12px">
+<button class="btn ghost small" data-sample="fe">示例：前端开发实习生</button>
+<button class="btn ghost small" data-sample="ops">示例：产品运营专员</button>
+<button class="btn ghost small" data-sample="data">示例：数据分析实习生</button>
+</div>
+<div class="grid2">
+<label class="f"><span>公司名称</span><input type="text" id="m-company" placeholder="如：某某科技"></label>
+<label class="f"><span>职位名称</span><input type="text" id="m-title" placeholder="如：前端开发实习生"></label>
+</div>
+<label class="f"><span>岗位 JD 全文</span>
+<textarea id="m-jd" class="tall" placeholder="把职位描述粘贴到这里：岗位职责、任职要求都可以……"></textarea></label>
+<div class="row">
+<button class="btn" id="btn-match">开始匹配分析</button>
+<button class="btn amber" id="btn-match-to-queue" disabled>把这个岗位加入海投队列</button>
+</div>
+<div id="match-out" hidden>
+<h3>匹配结果</h3>
+<div class="score-wrap">
+<div class="score-ring" id="score-ring" style="--p:0"><i><span><span id="score-num">0</span><small> 分</small></span></i></div>
+<div style="flex:1;min-width:220px">
+<p id="score-verdict" style="margin:0 0 6px;font-weight:700"></p>
+<p class="sub" id="score-detail" style="margin:0"></p>
+</div></div>
+<h3>✅ 简历里已有的关键词</h3><div class="chips" id="hit-chips"></div>
+<h3>⚠️ JD 要求但简历没提到的</h3><div class="chips" id="miss-chips"></div>
+<h3>针对性修改建议</h3><ul class="tight" id="match-tips"></ul>
+<h3>该岗位专属简历要点（只重组已有经历，不编造）</h3>
+<pre class="out" id="match-rewrite"></pre>
+<div class="row">
+<button class="btn amber" data-copy="match-rewrite">复制改写要点</button>
+<button class="btn ghost" data-copy="match-greet">复制打招呼语</button>
+<button class="btn ghost" data-go="resume">去版本库查看</button>
+</div>
+<h3>给这个岗位的打招呼语</h3>
+<pre class="out" id="match-greet"></pre>
+</div>
+</div>
+</section>
+
+<!-- ============ 海投队列 ============ -->
+<section class="panel" id="panel-queue">
+<div class="card">
+<h2>海投队列</h2>
+<p class="sub">想投的岗位都加进来，打招呼语自动按公司和职位生成。你逐个复制、打开原岗位页、自己点发送，再回来标记状态。同一公司同职位会自动提醒防重复。</p>
+<div class="stat-row">
+<div class="stat"><b id="st-total">0</b><span>队列岗位</span></div>
+<div class="stat"><b id="st-today">0</b><span>今日已投</span></div>
+<div class="stat"><b id="st-interview">0</b><span>进入面试</span></div>
+<div class="stat"><b id="st-offer">0</b><span>拿到 Offer</span></div>
+</div>
+<div class="row">
+<label style="font-weight:700;font-size:14px">每日投递目标
+<input type="number" id="daily-goal" value="30" min="1" max="50" style="width:76px;display:inline-block;margin-left:6px"></label>
+<span class="sub" style="margin:0">建议 30–50 以内，避免被平台判定异常</span>
+</div>
+<div class="progress"><i id="goal-bar" style="width:0%"></i></div>
+<p class="sub" id="goal-text" style="margin:0 0 6px"></p>
+<h3>手动添加岗位</h3>
+<div class="grid2">
+<label class="f"><span>公司 *</span><input type="text" id="j-company" placeholder="公司名称"></label>
+<label class="f"><span>职位 *</span><input type="text" id="j-title" placeholder="职位名称"></label>
+<label class="f"><span>城市</span><input type="text" id="j-city" placeholder="如：深圳"></label>
+<label class="f"><span>薪资</span><input type="text" id="j-salary" placeholder="如：8-12K"></label>
+<label class="f"><span>来源平台</span><select id="j-source">
+<option>BOSS直聘</option><option>智联招聘</option><option>前程无忧</option><option>猎聘</option>
+<option>拉勾</option><option>牛客</option><option>实习僧</option><option>企业官网</option>
+<option>学校就业网</option><option>其他</option></select></label>
+<label class="f"><span>岗位链接 <small>原岗位页面地址</small></span><input type="url" id="j-url" placeholder="粘贴原岗位页面地址"></label>
+</div>
+<div class="row">
+<button class="btn" id="btn-add-job">加入队列</button>
+<button class="btn ghost" id="btn-regen-greet">按最新简历刷新全部打招呼语</button>
+<span class="spacer"></span>
+<button class="btn ghost small" id="btn-export-csv">导出投递记录 CSV</button>
+</div>
+<p class="sub" id="dup-warn" style="color:var(--red);font-weight:700;margin-top:10px"></p>
+<h3>我的队列</h3>
+<div class="row" style="margin-bottom:12px" id="filter-row">
+<button class="btn ghost small" data-filter="all">全部</button>
+<button class="btn ghost small" data-filter="待投递">待投递</button>
+<button class="btn ghost small" data-filter="已投递">已投递</button>
+<button class="btn ghost small" data-filter="已沟通">已沟通</button>
+<button class="btn ghost small" data-filter="面试中">面试中</button>
+<button class="btn ghost small" data-filter="Offer">Offer</button>
+</div>
+<div id="job-list"></div>
+</div>
+</section>
+
+<!-- ============ 练习 ============ -->
+<section class="panel" id="panel-quiz">
+<div class="card">
+<h2>大厂笔试模拟练习</h2>
+<p class="sub">共 <b id="quiz-total">150</b> 道<b>原创模拟题</b>（非任何公司原题），六个方向各 25 道。按方向筛选练习，点选项即时判分看解析，答错自动进错题本，可收藏重点题；也可以随机组卷限时自测，模拟真实笔试节奏。</p>
+<div class="row" style="margin-bottom:14px">
+<button class="btn amber" id="btn-exam-start">🎲 随机组卷自测（抽 10 题 · 限时 10 分钟）</button>
+<span class="sub" id="quiz-progress" style="margin:0"></span>
+</div>
+<div id="exam-box" hidden>
+<div class="row"><b>模拟自测进行中</b><span class="timer" id="exam-timer">10:00</span>
+<span class="spacer"></span>
+<button class="btn small" id="btn-exam-submit">交卷</button>
+<button class="btn ghost small" id="btn-exam-quit">放弃</button></div>
+<p class="sub">选好答案后点「交卷」看成绩；超时自动交卷。错题会自动进入错题本。</p>
+<div id="exam-list"></div>
+<div id="exam-result"></div>
+</div>
+<div class="cat-row" id="cat-row"></div>
+<div class="row" style="margin-bottom:12px">
+<button class="btn ghost small" data-qview="all">全部题目</button>
+<button class="btn ghost small" data-qview="fav">⭐ 我的收藏</button>
+<button class="btn ghost small" data-qview="wrong">📕 错题本</button>
+<span class="tag miss" id="wrong-count">错题 0</span>
+<span class="tag warn" id="fav-count">收藏 0</span>
+</div>
+<div id="quiz-list"></div>
+<div class="row"><button class="btn ghost small" id="btn-reset-quiz">重置练习进度</button></div>
+<h3>性格测试怎么准备？</h3>
+<ul class="tight">
+<li><b>没有标准答案，但有雷区：</b>大厂性格测试主要筛极端倾向和前后矛盾，诚实作答比「装完美」更安全。</li>
+<li><b>保持一致：</b>同一特质会换着问法重复出现，前后不一致会被判定为信度低。</li>
+<li><b>往岗位靠：</b>在真实的前提下，技术岗可偏重细致、抗压；运营/销售岗可偏重沟通、主动。不要全部选「非常同意」。</li>
+<li><b>控制节奏：</b>题量大、时间紧，第一反应作答，不要在一道题上纠结超过 15 秒。</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 模拟面试 ============ -->
+<section class="panel" id="panel-interview">
+<div class="card">
+<h2>模拟面试：先打字练一遍，再开口说</h2>
+<p class="sub">从 HR、技术、产品运营三类常见问题里抽题，先自己打字作答，再对照答题框架要点自评。全部在站内完成，不联网、不上传。建议每题写 150–400 字，写完大声读一遍，控制在 1–3 分钟内说完。</p>
+<div class="cat-row" id="iv-cats"></div>
+<div class="row" style="margin-bottom:8px">
+<button class="btn amber" id="btn-iv-random">🎲 随机抽一题</button>
+<button class="btn ghost" id="btn-iv-prev">上一题</button>
+<button class="btn ghost" id="btn-iv-next">下一题</button>
+<span class="sub" id="iv-pos" style="margin:0"></span>
+<span class="spacer"></span>
+<span class="tag info" id="iv-done">已练习 0 题</span>
+</div>
+<p class="iv-q" id="iv-question"></p>
+<p class="sub" id="iv-hint"></p>
+<label class="f"><span>我的回答 <small id="iv-count">0 字</small></span>
+<textarea id="iv-answer" class="tall" placeholder="先别看框架，自己组织语言写下来：结论先行，再给例子和数字……"></textarea></label>
+<div class="row">
+<button class="btn" id="btn-iv-framework">查看答题框架要点</button>
+<button class="btn ghost" id="btn-iv-save">保存本题作答</button>
+<button class="btn ghost" id="btn-iv-copy">复制我的回答</button>
+</div>
+<div id="iv-framework" hidden>
+<h3>答题框架要点（对照检查，不用背诵）</h3>
+<ul class="tight" id="iv-points"></ul>
+<h3>自评清单（点一下标记做到的）</h3>
+<div class="check-row" id="iv-checks"></div>
+<p class="sub" id="iv-score"></p>
+</div>
+</div>
+<div class="card">
+<h2>面试前一天检查清单</h2>
+<ul class="tight">
+<li><b>材料：</b>简历打印 2 份、身份证、成绩单/证书复印件，线上视频面试提前测摄像头、麦克风和网络。</li>
+<li><b>公司功课：</b>说清这家公司做什么产品、这个岗位解决什么问题、你为什么匹配——各准备一句话。</li>
+<li><b>三个故事：</b>一个最有成就感的项目、一次失败复盘、一次团队协作，全部用 STAR 结构备好数字。</li>
+<li><b>反问问题：</b>准备 2 个问团队和岗位的问题，不要只问薪资假期。</li>
+<li><b>路线与时间：</b>提前查好地点，预留堵车时间，提前 10–15 分钟到达。</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 校招时间表 ============ -->
+<section class="panel" id="panel-calendar">
+<div class="card">
+<h2>校招时间表：一年里的关键月份</h2>
+<p class="sub">校招大致分秋招、春招两季，实习贯穿全年。下面是通用节奏，<b>每家公司时间不同，具体以招聘公告为准</b>；当前月份已高亮。把你心仪公司的网申截止、笔试、面试日期加到下方提醒里，别错过。</p>
+<div class="months" id="month-grid"></div>
+</div>
+<div class="card">
+<h2>我的截止日期提醒</h2>
+<p class="sub">添加网申截止、笔试、面试、交材料等重要日期，按临近程度自动排序并提示剩余天数。提醒保存在本页数据里，用「导出」一起备份，也可以导出日历文件导入手机日历。</p>
+<div class="grid2">
+<label class="f"><span>事项 * <small>如：某某公司网申截止</small></span><input type="text" id="d-title" placeholder="事项名称"></label>
+<label class="f"><span>日期 *</span><input type="date" id="d-date"></label>
+<label class="f"><span>类型</span><select id="d-type"><option>网申截止</option><option>笔试</option><option>面试</option><option>交材料</option><option>其他</option></select></label>
+<label class="f"><span>备注</span><input type="text" id="d-note" placeholder="如：需上传成绩单 PDF"></label>
+</div>
+<div class="row">
+<button class="btn" id="btn-add-deadline">添加提醒</button>
+<button class="btn ghost" id="btn-export-ics">导出日历文件 .ics</button>
+<span class="spacer"></span>
+<button class="btn ghost small" id="btn-export-all3">导出全部数据 JSON</button>
+</div>
+<h3>我的提醒</h3>
+<div id="deadline-list"></div>
+</div>
+</section>
+
+<!-- ============ 避坑指南 ============ -->
+<section class="panel" id="panel-guide">
+<div class="card">
+<h2>校招流程说明：从网申到入职</h2>
+<p class="sub">大多数公司的校招都走下面这条线，每一步都有淘汰，提前知道节奏就不慌。</p>
+<ol class="steps">
+<li><span><b>网申 / 投递</b><small>在企业招聘页或招聘平台提交简历。关键词与 JD 对不上，机筛就过不了——投之前先用「JD匹配」改一版。</small></span></li>
+<li><span><b>简历筛选</b><small>先系统机筛（届别、学历、关键词），再 HR 人工看。格式干净、信息完整比花哨模板重要。</small></span></li>
+<li><span><b>笔试 / 测评</b><small>行测、专业题、性格测试常见。提前刷题练速度，性格测试诚实一致作答。</small></span></li>
+<li><span><b>面试（1–3 轮）</b><small>业务面看专业能力与项目经历，终面看综合素质。用 STAR 讲清每个项目，数字要真实。</small></span></li>
+<li><span><b>HR 面 / 谈薪</b><small>确认意向、城市、薪资构成（底薪、绩效、补贴、五险一金基数），问清再签。</small></span></li>
+<li><span><b>Offer 与三方协议</b><small>看清岗位、地点、薪资、违约条款再签字。三方违约可能要付违约金，慎重比较后再签。</small></span></li>
+<li><span><b>体检、入职</b><small>按通知准备材料，毕业证、学位证、报到证缺一不可，提前和学校确认发放时间。</small></span></li>
+</ol>
+</div>
+<div class="card">
+<h2>求职避坑指南</h2>
+<div class="guide-grid">
+<div class="guide-box"><h3>投递的坑</h3><ul>
+<li><b>一份简历投所有：</b>岗位要求各不相同，一岗一版、关键词对齐，命中率明显更高。</li>
+<li><b>只海投不跟进：</b>投完要记录状态，一周没回复可礼貌跟进一次，别重复投同一岗位刷屏。</li>
+<li><b>贪多求快：</b>每天沟通量过大容易被平台判定异常，质量和匹配度比数量重要。</li>
+<li><b>编造经历：</b>背调和面试追问一问就露馅，还可能进企业黑名单。没有的经历用课程项目替代。</li>
+</ul></div>
+<div class="guide-box"><h3>面试的坑</h3><ul>
+<li><b>背稿痕迹太重：</b>框架可以准备，话要像自己说的；被追问细节时能展开才可信。</li>
+<li><b>只讲做了什么：</b>要讲清结果和数字，以及你个人在团队里具体负责哪部分。</li>
+<li><b>贬低前公司/老师同学：</b>面试官会联想到你以后如何评价他们。</li>
+<li><b>不问问题：</b>反问环节问团队目标和岗位成长，体现认真程度。</li>
+</ul></div>
+<div class="guide-box"><h3>签约的坑</h3><ul>
+<li><b>口头承诺不算数：</b>薪资、岗位、地点以书面 Offer 和合同为准。</li>
+<li><b>看清薪资构成：</b>「年薪」是否含绩效、加班费、补贴，试用期工资打几折、多久。</li>
+<li><b>三方违约金：</b>签之前看清金额和解约流程，别同时签多家。</li>
+<li><b>社保缴纳：</b>确认入职即缴还是转正后缴，缴纳基数是多少。</li>
+</ul></div>
+<div class="guide-box"><h3>心态的坑</h3><ul>
+<li><b>拿拒信否定自己：</b>校招淘汰率本来就高，被拒多是匹配问题，不是能力定论。</li>
+<li><b>只盯大厂：</b>中型公司和行业龙头同样有好岗位，梯队投递更稳。</li>
+<li><b>拖延准备：</b>秋招提前批 6–7 月就开始，等开学再准备已经晚了一轮。</li>
+<li><b>闭门造车：</b>和同学互改简历、模拟面试，外部视角能发现自己看不见的问题。</li>
+</ul></div>
+</div>
+</div>
+<div class="card">
+<h2>防诈骗提醒：这些情况直接拉黑</h2>
+<div class="notice" style="margin:0 0 14px">
+<p><b>记住一条铁律：正规招聘不向求职者收钱。</b>凡是先交钱再入职的，基本都是骗局。</p>
+</div>
+<ul class="tight">
+<li><b>收费培训 / 培训贷：</b>以「先培训后上岗」「包就业」为名让你贷款交学费，岗位往往不存在。</li>
+<li><b>押金、服装费、体检费先行：</b>正规公司体检多为入职后报销或指定机构，不会让你先转账给个人。</li>
+<li><b>刷单、兼职垫付：</b>打着招聘旗号让你垫钱刷单、做任务返利，是典型诈骗。</li>
+<li><b>假 Offer、假 HR：</b>核对发件邮箱域名是否为公司官方域名，重要事项打公司官网电话复核。</li>
+<li><b>索要银行卡密码、验证码：</b>任何「入职登记」都不需要你的支付密码和短信验证码，直接拒绝。</li>
+<li><b>异地面试不核实：</b>去外地面试前查清公司注册信息，把行程告诉家人朋友，拒绝去偏僻地点「培训」。</li>
+<li><b>高薪低门槛：</b>「月入过万、不限学历、轻松在家」——越诱人越要警惕，先查公司再投递。</li>
+<li><b>证件原件被扣：</b>身份证、毕业证原件不要交给任何「中介」保管，复印件注明用途。</li>
+</ul>
+<p class="sub" style="margin-top:12px">遇到可疑招聘，保留聊天记录和转账凭证，及时向学校就业指导中心反映，涉及钱财损失立即报警。</p>
+</div>
+</section>
+</div>
+<footer>入职吧 · 给大学生的一站式求职助手<br>数据不上传服务器，导出 JSON 即可备份带走。祝早日入职！</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2300)}
+function copyText(text){
+function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";
+ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");toast("已复制，去粘贴吧")}catch(e){toast("复制失败，请长按手动复制")}
+document.body.removeChild(ta)}
+if(navigator.clipboard&&navigator.clipboard.writeText)
+navigator.clipboard.writeText(text).then(function(){toast("已复制，去粘贴吧")},fb);else fb();}
+function download(name,content,type){
+var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+document.body.appendChild(a);a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},300);}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+
+var state={jobs:[],filter:"all",quiz:{},wrong:{},fav:{},cat:"全部",qview:"all",
+versions:[],lastMatch:null,exam:null,interviews:{},ivCat:"HR",ivIdx:0,deadlines:[]};
+var jobSeq=0,verSeq=0,dlSeq=0;
+
+/* tabs */
+function goTab(name){
+document.querySelectorAll(".tab").forEach(function(b){
+b.classList.toggle("active",b.dataset.tab===name)});
+document.querySelectorAll("section.panel").forEach(function(p){p.classList.remove("show")});
+$("panel-"+name).classList.add("show");
+window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".tab").forEach(function(b){
+b.addEventListener("click",function(){goTab(b.dataset.tab)})});
+document.querySelectorAll("[data-go]").forEach(function(b){
+b.addEventListener("click",function(){goTab(b.dataset.go)})});
+
+/* resume */
+function resumeData(){return{name:$("r-name").value.trim(),target:$("r-target").value.trim(),
+edu:$("r-edu").value.trim(),city:$("r-city").value.trim(),phone:$("r-phone").value.trim(),
+email:$("r-email").value.trim(),skills:$("r-skills").value.trim(),
+intern:$("r-intern").value.trim(),projects:$("r-projects").value.trim(),self:$("r-self").value.trim()}}
+function resumePlainText(r){var L=[];
+L.push((r.name||"（姓名）")+(r.target?" · 求职意向："+r.target:""));
+var contact=[r.phone,r.email].filter(Boolean).join(" · ");
+if(contact)L.push(contact);
+if(r.edu)L.push("教育背景："+r.edu);
+if(r.city)L.push("意向城市："+r.city);
+if(r.skills)L.push("\n\n"+r.skills);
+if(r.intern)L.push("\n\n"+r.intern);
+if(r.projects)L.push("\n\n"+r.projects);
+if(r.self)L.push("\n\n"+r.self);
+return L.join("\n")}
+function skillList(r){return r.skills.split(/[,，、\/\n]/).map(function(s){return s.trim()}).filter(Boolean)}
+$("btn-gen-resume").addEventListener("click",function(){
+$("resume-text").textContent=resumePlainText(resumeData());
+$("resume-out").hidden=false;toast("简历文本已生成")});
+$("btn-clear-resume").addEventListener("click",function(){
+["r-name","r-target","r-edu","r-city","r-phone","r-email","r-skills","r-intern","r-projects","r-self"]
+.forEach(function(id){$(id).value=""});$("resume-out").hidden=true;toast("已清空，填你自己的吧")});
+$("btn-download-resume").addEventListener("click",function(){
+var r=resumeData();
+download((r.name||"我的")+"-简历-"+(r.target||"求职")+".txt",resumePlainText(r))});
+document.querySelectorAll("[data-copy]").forEach(function(b){
+b.addEventListener("click",function(){copyText($(b.dataset.copy).textContent)})});
+
+/* ATS */
+$("btn-ats").addEventListener("click",function(){
+var r=resumeData(),text=resumePlainText(r),checks=[];
+function add(ok,title,tip){checks.push({ok:ok,title:title,tip:tip})}
+add(!!r.phone&&/\d{7,}/.test(r.phone.replace(/\D/g,"")),"手机号已填写且位数正常",
+"ATS 和 HR 都靠它联系你；写常用号，不要写座机或错号。");
+add(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email),"邮箱格式正确",
+"用常用邮箱，建议姓名拼音命名，显得专业；投递后每天查收件箱和垃圾箱。");
+add(!!r.target,"有明确求职意向","意向要和投递岗位标题一致，一岗一版时记得同步改。");
+add(skillList(r).length>=5,"技能关键词 ≥ 5 个（当前 "+skillList(r).length+" 个）",
+"技能栏是 ATS 关键词匹配的主战场，把 JD 里你会的词都写进去，用逗号分隔。");
+add(/\d/.test(r.intern+r.projects),"经历里有量化数字",
+"没有数字的经历在机筛和人筛都吃亏，用 STAR 助手补真实数字。");
+add(r.intern.length>20||r.projects.length>20,"有实习或项目经历段落",
+"没实习就写课程项目、竞赛、社团，重点写你做了什么、结果如何。");
+add(!!r.edu&&/\d{4}/.test(r.edu),"教育背景含毕业年份","校招 ATS 会按毕业年份筛届别，写清如「2027届」。");
+add(text.length>=300&&text.length<=2500,"简历长度适中（当前约 "+text.length+" 字）",
+"太短信息不足，太长机筛抓不住重点；应届生一页纸最佳。");
+add(!/(精通|熟练掌握所有|吃苦耐劳|性格开朗)/.test(text),"少用空话套话",
+"「精通」「吃苦耐劳」这类词不加分，用具体技能和数字替代。");
+checks.push({ok:null,title:"文件格式：投递时用 PDF，文件名「姓名-学校-岗位.pdf」",
+tip:"Word 在不同电脑上排版会乱，PDF 最稳；图片版简历 ATS 读不出来，不要用。"});
+checks.push({ok:null,title:"版式：单栏、标准标题（教育背景/实习经历/项目经历/技能）",
+tip:"花哨模板、多栏排版、图标进度条都会让 ATS 解析失败，干净清爽最安全。"});
+$("ats-list").innerHTML=checks.map(function(c){
+var mark=c.ok===null?"💡":c.ok?"✅":"⚠️";
+return '<li><span class="mark">'+mark+"</span><span><b>"+esc(c.title)+"</b><small>"+esc(c.tip)+"</small></span></li>"}).join("");
+$("ats-out").hidden=false;$("ats-out").scrollIntoView({behavior:"smooth"})});
+
+/* STAR */
+var starShort="";
+$("btn-star").addEventListener("click",function(){
+var s=$("star-s").value.trim(),t=$("star-t").value.trim(),a=$("star-a").value.trim(),
+r=$("star-r").value.trim(),num=$("star-num").value.trim(),skill=$("star-skill").value.trim();
+if(!a&&!t){toast("至少填「任务」或「行动」，才能生成");return}
+var numPart=num?"（"+num+"）":"（___，填你的真实数字）";
+var full=(s?"在"+s+"的背景下，":"")+(t?"负责"+t+"；":"")+
+(a?"通过"+a+"，":"")+(r?r:"取得可量化成果")+numPart+"。";
+var mid=(t?t+"：":"")+(a?a+"，":"")+(r?r:"")+numPart;
+starShort=(a||t)+(r?"，"+r:"")+numPart;
+if(skill)mid+="（运用 "+skill+"）";
+$("star-text").textContent=""+full+"\n"+mid+"\n"+starShort+
+(num?"":"\n\n⚠️ 还没填数字：把 ___ 换成你的真实数据（人数/频次/排名/交付物都可以），不要编。");
+$("star-out").hidden=false;toast("量化表述已生成")});
+$("btn-star-to-resume").addEventListener("click",function(){
+if(!starShort){toast("先生成改写结果");return}
+var p=$("r-projects");p.value=(p.value.trim()?p.value.trim()+"\n":"")+starShort;
+toast("已追加到项目经历，记得把 ___ 换成真实数字")});
+
+/* export / import */
+function exportAll(){
+download("入职吧-我的数据.json",JSON.stringify({app:"入职吧",version:3,
+exportedAt:new Date().toISOString(),resume:resumeData(),jobs:state.jobs,
+versions:state.versions,quiz:state.quiz,wrong:state.wrong,fav:state.fav,
+interviews:state.interviews,deadlines:state.deadlines},null,2),
+"application/json");toast("已导出，保存好这个文件")}
+$("btn-export-all").addEventListener("click",exportAll);
+$("btn-export-all2").addEventListener("click",exportAll);
+$("btn-export-all3").addEventListener("click",exportAll);
+$("import-file").addEventListener("change",function(e){
+var f=e.target.files[0];if(!f)return;var reader=new FileReader();
+reader.onload=function(){try{var d=JSON.parse(reader.result);
+if(d.resume){var m={name:"r-name",target:"r-target",edu:"r-edu",city:"r-city",
+phone:"r-phone",email:"r-email",skills:"r-skills",intern:"r-intern",
+projects:"r-projects",self:"r-self"};
+Object.keys(m).forEach(function(k){$(m[k]).value=d.resume[k]||""})}
+if(Array.isArray(d.jobs)){state.jobs=d.jobs;
+jobSeq=state.jobs.reduce(function(x,j){return Math.max(x,j.id||0)},0)}
+if(Array.isArray(d.versions)){state.versions=d.versions;
+verSeq=state.versions.reduce(function(x,v){return Math.max(x,v.id||0)},0)}
+if(d.quiz)state.quiz=d.quiz;if(d.wrong)state.wrong=d.wrong;if(d.fav)state.fav=d.fav;
+if(d.interviews)state.interviews=d.interviews;
+if(Array.isArray(d.deadlines)){state.deadlines=d.deadlines;
+dlSeq=state.deadlines.reduce(function(x,v){return Math.max(x,v.id||0)},0)}
+renderJobs();renderQuiz();renderVersions();renderDeadlines();renderInterview();updateHome();toast("导入成功，欢迎回来");
+}catch(err){toast("导入失败：文件格式不对")}};
+reader.readAsText(f);e.target.value=""});
+
+/* keywords + match */
+var KEYWORDS=["JavaScript","TypeScript","Vue","React","Angular","HTML","CSS","Node.js","Java","Python","C++","Go","PHP",
+"MySQL","SQL","Redis","Git","Linux","小程序","前端","后端","全栈","算法","数据结构","接口联调","响应式",
+"Webpack","Vite","RESTful","API","测试","自动化测试","运维","云计算","大数据","机器学习","人工智能","AI",
+"数据分析","Excel","PPT","Word","Tableau","Power BI","SPSS","数据清洗","可视化","报表","A/B测试","埋点",
+"产品","运营","用户增长","内容运营","社群运营","活动策划","新媒体","抖音","小红书","公众号","直播",
+"用户调研","需求分析","竞品分析","原型","Axure","Figma","PRD","项目管理","转化率","留存","拉新",
+"市场营销","销售","商务拓展","客户沟通","谈判","渠道","品牌","推广","SEO","SEM","广告投放",
+"沟通能力","团队协作","抗压","细致","责任心","学习能力","逻辑思维","执行力","主动性","时间管理",
+"英语","CET-4","CET-6","四级","六级","日语","普通话","驾驶证","实习经验","校招","应届","全日制本科",
+"财务","会计","审计","人力资源","行政","招聘","薪酬","出纳","税务","法务","供应链","采购","物流","客服"];
+function findKeywords(text){var lower=text.toLowerCase();
+return KEYWORDS.filter(function(k){return lower.indexOf(k.toLowerCase())!==-1})}
+function matchScore(jd){
+var r=resumeData(),text=resumePlainText(r).toLowerCase(),keys=findKeywords(jd);
+var hits=keys.filter(function(k){return text.indexOf(k.toLowerCase())!==-1});
+var misses=keys.filter(function(k){return hits.indexOf(k)===-1});
+return{keys:keys,hits:hits,misses:misses,
+score:keys.length?Math.round(hits.length/keys.length*100):0}}
+function makeGreeting(company,title){
+var r=resumeData(),skills=skillList(r).slice(0,4).join("、");
+var who=(r.edu?r.edu.split("·")[0].trim():"")+(r.name?"的"+r.name:"");
+var L=["您好，我是"+(who||"一名应届生")+"，看到贵司「"+(title||"该岗位")+"」的招聘，非常感兴趣。"];
+if(skills)L.push("我熟悉"+skills+"，有相关的实习与项目经历，简历已附上。");
+if(r.city)L.push("意向城市为"+r.city+"，可尽快到岗实习/入职。");
+L.push("期待能有机会进一步沟通，感谢您的时间！");
+return L.join("")}
+function rewriteFor(title,hits,keys){
+var r=resumeData(),rw=[];
+rw.push(""+(title||r.target||"（填写意向岗位）"));
+if(r.edu)rw.push(""+r.edu);
+var hitSkills=skillList(r).filter(function(s){
+return keys.some(function(k){return k.toLowerCase()===s.toLowerCase()})});
+var other=skillList(r).filter(function(s){return hitSkills.indexOf(s)===-1});
+if(hitSkills.length||other.length)
+rw.push(""+hitSkills.concat(other).join("、")+(hitSkills.length?"（前几项为该岗位重点要求）":""));
+function reorder(text){return text.split(/\n/).map(function(s){return s.trim()}).filter(Boolean)
+.sort(function(a,b){
+var sa=hits.filter(function(k){return a.toLowerCase().indexOf(k.toLowerCase())!==-1}).length;
+var sb=hits.filter(function(k){return b.toLowerCase().indexOf(k.toLowerCase())!==-1}).length;
+return sb-sa})}
+if(r.intern)rw.push("\n"+reorder(r.intern).map(function(l){return "· "+l}).join("\n"));
+if(r.projects)rw.push("\n"+reorder(r.projects).map(function(l){return "· "+l}).join("\n"));
+if(r.self)rw.push(""+r.self);
+return rw.join("\n")}
+function saveVersion(company,title,score,text,greet){
+var exist=state.versions.filter(function(v){return v.company===company&&v.title===title})[0];
+if(exist){exist.score=score;exist.text=text;exist.greet=greet;exist.date=todayStr()}
+else state.versions.unshift({id:++verSeq,company:company,title:title,score:score,
+text:text,greet:greet,date:todayStr()});
+renderVersions()}
+function renderVersions(){
+var box=$("version-list");
+if(!state.versions.length){
+box.innerHTML='<div class="empty">还没有版本。去「JD匹配」分析一个岗位，这里就会多一个专属版本。</div>';return}
+box.innerHTML=state.versions.map(function(v){
+return '<div class="job"><div class="job-head"><b>'+esc(v.company||"（未填公司）")+"</b><span>"+
+esc(v.title||"")+'</span><span class="tag info">匹配 '+v.score+' 分</span>'+
+'<span class="job-meta">'+esc(v.date)+"</span></div>"+
+'<div class="job-actions" style="margin-top:10px">'+
+'<button class="btn amber small" data-vact="copy" data-id="'+v.id+'">复制该版本要点</button>'+
+'<button class="btn ghost small" data-vact="view" data-id="'+v.id+'">查看</button>'+
+'<button class="btn ghost small" data-vact="greet" data-id="'+v.id+'">复制打招呼语</button>'+
+'<button class="btn ghost small" data-vact="del" data-id="'+v.id+'">删除</button></div>'+
+'<pre class="out" id="ver-'+v.id+'" hidden>'+esc(v.text)+"</pre></div>"}).join("");
+box.querySelectorAll("[data-vact]").forEach(function(b){
+var v=state.versions.filter(function(x){return x.id===parseInt(b.dataset.id,10)})[0];
+if(!v)return;
+b.addEventListener("click",function(){
+if(b.dataset.vact==="copy")copyText(v.text);
+if(b.dataset.vact==="greet")copyText(v.greet);
+if(b.dataset.vact==="view"){var p=$("ver-"+v.id);p.hidden=!p.hidden}
+if(b.dataset.vact==="del"){state.versions=state.versions.filter(function(x){return x.id!==v.id});
+renderVersions();toast("版本已删除")}})});}
+</script>
+<script>
+"use strict";
+var SAMPLES={
+fe:{company:"示例科技公司",title:"前端开发实习生",jd:
+"岗位职责：参与公司 Web 产品前端开发，使用 Vue 框架完成页面开发与接口联调；配合产品与设计还原原型，保证响应式适配；参与代码评审与前端性能优化。\n"+
+"任职要求：计算机相关专业在校生，熟悉 JavaScript、HTML、CSS，了解 Vue 或 React 至少一种框架；熟悉 Git 版本管理；有小程序或个人项目经验优先；沟通能力好，学习能力强，能实习 3 个月以上。"},
+ops:{company:"示例互联网公司",title:"产品运营专员",jd:
+"岗位职责：负责产品内容运营与社群运营，策划线上活动提升用户活跃与留存；通过数据分析跟踪转化率，输出运营周报；配合产品做用户调研与竞品分析。\n"+
+"任职要求：本科及以上学历，熟悉抖音、小红书等新媒体平台；具备活动策划经验，文案功底好；熟练使用 Excel 做数据分析；执行力强，抗压，团队协作意识好。有运营实习经验优先。"},
+data:{company:"示例电商公司",title:"数据分析实习生",jd:
+"岗位职责：负责业务数据提取、数据清洗与报表制作；用 SQL 和 Python 做专题数据分析，输出可视化结论支持运营决策；参与埋点需求梳理与 A/B测试效果评估。\n"+
+"任职要求：统计、数学、计算机相关专业，熟练使用 Excel，掌握 SQL，了解 Python 数据分析；逻辑思维强，细致有责任心；有数据分析项目或实习经验优先。"}};
+document.querySelectorAll("[data-sample]").forEach(function(b){
+b.addEventListener("click",function(){var s=SAMPLES[b.dataset.sample];
+$("m-company").value=s.company;$("m-title").value=s.title;$("m-jd").value=s.jd;
+toast("示例 JD 已填入，点「开始匹配分析」")})});
+
+$("btn-match").addEventListener("click",function(){
+var jd=$("m-jd").value.trim();
+if(jd.length<20){toast("先粘贴完整的 JD，或点一个示例试试");return}
+var company=$("m-company").value.trim(),title=$("m-title").value.trim();
+var m=matchScore(jd),r=resumeData();
+state.lastMatch={company:company,title:title,score:m.score};
+$("match-out").hidden=false;
+$("score-ring").style.setProperty("--p",m.score);
+$("score-num").textContent=m.score;
+$("score-verdict").textContent=m.score>=75?"匹配度很高，放心投，重点把已有优势写亮。":
+m.score>=50?"匹配度不错，补齐下面几个关键词再投，胜算更大。":
+m.score>=30?"有一定匹配，但缺口明显，先改简历再投。":
+"匹配度偏低：要么补经历，要么换更对口的岗位，别盲目海投。";
+$("score-detail").textContent="JD 共提取 "+m.keys.length+" 个关键词，你的简历命中 "+
+m.hits.length+" 个，缺失 "+m.misses.length+" 个。已为该岗位保存专属版本（一岗一版）。";
+$("hit-chips").innerHTML=m.hits.length?m.hits.map(function(k){
+return '<span class="tag ok">'+esc(k)+"</span>"}).join(""):
+'<span class="sub">暂无命中，先完善简历技能栏</span>';
+$("miss-chips").innerHTML=m.misses.length?m.misses.map(function(k){
+return '<span class="tag miss">'+esc(k)+"</span>"}).join(""):
+'<span class="tag ok">没有缺失，关键词全覆盖</span>';
+var tips=[];
+if(m.misses.length)tips.push("缺失关键词里，<b>你其实会但没写</b>的（课程学过、项目用过）补进技能栏或项目描述；<b>真不会的不要编</b>，面试一问就露馅，可写「正在学习」或用相近经历替代。");
+if(m.hits.length)tips.push("把命中的关键词（"+m.hits.slice(0,5).join("、")+" 等）往简历<b>靠前位置</b>放：技能栏第一行、第一段经历的第一句。");
+tips.push("经历描述用 STAR 句式：「做了什么 + 用了什么工具/方法 + 结果数字」。去「我的简历」页用 STAR 助手逐条改。");
+if(!/\d/.test(r.intern+r.projects))tips.push("你的经历里几乎没有数字，这是应届生简历最常见的扣分项，补上 2–3 个真实数字。");
+if(r.target&&title&&r.target.indexOf(title.slice(0,2))===-1)
+tips.push("投这个岗位时把求职意向改成「"+esc(title)+"」，与 JD 标题一致。");
+tips.push("投递前对照 JD 再读一遍：JD 每项要求，简历里最好都能找到对应的一句话。");
+$("match-tips").innerHTML=tips.map(function(t){return "<li>"+t+"</li>"}).join("");
+var rewrite=rewriteFor(title,m.hits,m.keys);
+var greet=makeGreeting(company,title);
+$("match-rewrite").textContent=rewrite;
+$("match-greet").textContent=greet;
+saveVersion(company||"（未填公司）",title||"（未填职位）",m.score,rewrite,greet);
+$("btn-match-to-queue").disabled=false;
+updateHome();
+$("match-out").scrollIntoView({behavior:"smooth",block:"start"})});
+$("btn-match-to-queue").addEventListener("click",function(){
+if(!state.lastMatch)return;
+addJob({company:state.lastMatch.company||"（未填公司）",
+title:state.lastMatch.title||"（未填职位）",city:"",salary:"",
+source:"BOSS直聘",url:"",score:state.lastMatch.score});
+goTab("queue")});
+
+/* 找岗位：聚合搜索入口 */
+var PLATFORMS=[
+{name:"BOSS直聘",desc:"岗位多、沟通快，实习校招都有",url:"https://www.zhipin.com/web/geek/jobs?query="},
+{name:"智联招聘",desc:"传统大厂、国企岗位较全",url:"https://sou.zhaopin.com/?kw="},
+{name:"前程无忧",desc:"校招专场和宣讲会信息多",url:"https://we.51job.com/pc/search?keyword="},
+{name:"拉勾",desc:"互联网公司岗位集中",url:"https://www.lagou.com/wn/jobs?kd="},
+{name:"牛客校招",desc:"大厂校招 + 面经笔经",url:"https://www.nowcoder.com/jobs/school/jobs?search="},
+{name:"实习僧",desc:"专做实习，学生岗位多",url:"https://www.shixiseng.com/interns?k="}];
+$("btn-gen-search").addEventListener("click",function(){
+var kw=$("s-kw").value.trim(),city=$("s-city").value.trim(),type=$("s-type").value;
+if(!kw){toast("先填关键词：职位或公司名");return}
+var q=encodeURIComponent([kw,city,type==="不限"?"":type].filter(Boolean).join(" "));
+$("platform-list").innerHTML=PLATFORMS.map(function(p){
+return '<a class="plat" href="'+p.url+q+'" target="_blank" rel="noopener"><b>'+p.name+
+"</b><small>"+p.desc+'</small><span class="go">搜「'+esc(kw)+(city?" · "+esc(city):"")+
+(type!=="不限"?" · "+type:"")+'」↗</span></a>'}).join("");
+$("search-out").hidden=false;
+$("platform-list").scrollIntoView({behavior:"smooth",block:"start"});
+toast("已生成 6 个平台搜索链接，点开看在招岗位")});
+$("btn-search-to-queue").addEventListener("click",function(){
+var company=$("s-company").value.trim(),title=$("s-title").value.trim(),
+url=$("s-url").value.trim(),jd=$("s-jd").value.trim();
+if(!company||!title){toast("公司和职位都要填");return}
+var score=null;
+if(jd.length>=20){var m=matchScore(jd);score=m.score;
+saveVersion(company,title,m.score,rewriteFor(title,m.hits,m.keys),makeGreeting(company,title))}
+var ok=addJob({company:company,title:title,city:$("s-city").value.trim(),
+salary:"",source:"找岗位",url:url,score:score});
+$("search-queue-result").textContent=ok?
+"✅ 已加入海投队列"+(score!=null?"，与你简历匹配 "+score+" 分，专属简历版本已保存到版本库":"")+"。去「海投队列」复制打招呼语投递吧。":
+"⚠️ 队列里已有这个岗位，避免重复投递。";
+if(ok){$("s-company").value="";$("s-title").value="";$("s-url").value="";$("s-jd").value=""}});
+$("btn-search-to-match").addEventListener("click",function(){
+$("m-company").value=$("s-company").value.trim();
+$("m-title").value=$("s-title").value.trim();
+$("m-jd").value=$("s-jd").value.trim();
+goTab("match");toast("已带入 JD匹配，点「开始匹配分析」")});
+
+/* 海投队列 */
+var STATUSES=["待投递","已投递","已沟通","面试中","Offer","已拒绝/放弃"];
+function addJob(j){
+var dup=state.jobs.some(function(x){return x.company===j.company&&x.title===j.title&&x.status!=="已拒绝/放弃"});
+if(dup){var w=$("dup-warn");if(w)w.textContent="⚠️ 队列里已有「"+j.company+" · "+j.title+"」，避免重复投递同一岗位。";
+toast("已在队列中，避免重复投");return false}
+var w2=$("dup-warn");if(w2)w2.textContent="";
+j.id=++jobSeq;j.status=j.status||"待投递";j.addedAt=todayStr();j.appliedAt=j.appliedAt||"";
+j.greet=makeGreeting(j.company,j.title);
+state.jobs.unshift(j);renderJobs();toast("已加入队列："+j.company+" · "+j.title);return true}
+$("btn-add-job").addEventListener("click",function(){
+var company=$("j-company").value.trim(),title=$("j-title").value.trim();
+if(!company||!title){toast("公司和职位都要填");return}
+if(addJob({company:company,title:title,city:$("j-city").value.trim(),
+salary:$("j-salary").value.trim(),source:$("j-source").value,url:$("j-url").value.trim()})){
+$("j-company").value="";$("j-title").value="";$("j-city").value="";
+$("j-salary").value="";$("j-url").value=""}});
+$("btn-regen-greet").addEventListener("click",function(){
+state.jobs.forEach(function(j){j.greet=makeGreeting(j.company,j.title)});
+renderJobs();toast("打招呼语已按最新简历刷新")});
+document.querySelectorAll("[data-filter]").forEach(function(b){
+b.addEventListener("click",function(){state.filter=b.dataset.filter;renderJobs()})});
+$("daily-goal").addEventListener("input",function(){renderStats()});
+function dailyGoal(){return Math.max(1,Math.min(50,parseInt($("daily-goal").value,10)||30))}
+function renderStats(){
+var today=state.jobs.filter(function(j){return j.appliedAt===todayStr()}).length;
+$("st-total").textContent=state.jobs.length;$("st-today").textContent=today;
+$("st-interview").textContent=state.jobs.filter(function(j){return j.status==="面试中"}).length;
+$("st-offer").textContent=state.jobs.filter(function(j){return j.status==="Offer"}).length;
+var goal=dailyGoal(),pct=Math.min(100,Math.round(today/goal*100));
+$("goal-bar").style.width=pct+"%";
+$("goal-text").textContent=today>=goal?
+"🎉 今日目标达成（"+today+"/"+goal+"），剩下的时间留给改简历和练笔试吧。":
+"今日已投 "+today+" / 目标 "+goal+"，还差 "+(goal-today)+" 个。逐个确认发送，别贪快。";
+updateHome()}
+function statusTag(s){var cls=s==="Offer"?"ok":s==="面试中"?"info":
+s==="已拒绝/放弃"?"miss":s==="待投递"?"warn":"ok";
+return '<span class="tag '+cls+'">'+esc(s)+"</span>"}
+function renderJobs(){
+renderStats();
+var list=state.jobs.filter(function(j){return state.filter==="all"||j.status===state.filter});
+if(!list.length){$("job-list").innerHTML=
+'<div class="empty">这里还没有岗位。<br>去「找岗位」搜一搜，或在上方手动添加。</div>';return}
+$("job-list").innerHTML=list.map(function(j){
+var meta=[j.city,j.salary,j.source].filter(Boolean).join(" · ");
+return '<div class="job'+(j.status==="已拒绝/放弃"?" done":"")+'">'+
+'<div class="job-head"><b>'+esc(j.company)+"</b><span>"+esc(j.title)+"</span>"+statusTag(j.status)+
+(j.score!=null?' <span class="tag info">匹配 '+j.score+" 分</span>":"")+
+(j.example?' <span class="tag warn">示例</span>':"")+"</div>"+
+(meta?'<div class="job-meta">'+esc(meta)+"</div>":"")+
+'<div class="greet">'+esc(j.greet)+"</div>"+
+'<div class="job-actions">'+
+'<button class="btn amber small" data-act="copy" data-id="'+j.id+'">复制打招呼语</button>'+
+(j.url?'<a class="btn ghost small" href="'+esc(j.url)+'" target="_blank" rel="noopener">打开原岗位页 ↗</a>':"")+
+'<select data-act="status" data-id="'+j.id+'" aria-label="投递状态">'+
+STATUSES.map(function(s){return "<option"+(s===j.status?" selected":"")+">"+s+"</option>"}).join("")+
+"</select>"+
+'<button class="btn ghost small" data-act="del" data-id="'+j.id+'">删除</button>'+
+"</div></div>"}).join("");
+$("job-list").querySelectorAll("[data-act]").forEach(function(el){
+var job=state.jobs.filter(function(x){return x.id===parseInt(el.dataset.id,10)})[0];
+if(!job)return;
+if(el.dataset.act==="copy")el.addEventListener("click",function(){copyText(job.greet)});
+if(el.dataset.act==="del")el.addEventListener("click",function(){
+state.jobs=state.jobs.filter(function(x){return x.id!==job.id});
+renderJobs();toast("已删除")});
+if(el.dataset.act==="status")el.addEventListener("change",function(){
+job.status=el.value;
+if((job.status==="已投递"||job.status==="已沟通")&&!job.appliedAt)job.appliedAt=todayStr();
+renderJobs();toast(job.status==="Offer"?"🎉 恭喜拿到 Offer！":"状态已更新："+job.status)})})}
+$("btn-export-csv").addEventListener("click",function(){
+if(!state.jobs.length){toast("队列是空的，先添加岗位");return}
+function cell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+var rows=[["公司","职位","城市","薪资","来源平台","岗位链接","状态","加入日期","投递日期","匹配分"].join(",")];
+state.jobs.forEach(function(j){rows.push([j.company,j.title,j.city,j.salary,j.source,
+j.url,j.status,j.addedAt,j.appliedAt,j.score==null?"":j.score].map(cell).join(","))});
+download("入职吧-投递记录.csv","﻿"+rows.join("\n"),"text/csv;charset=utf-8");
+toast("投递记录已导出 CSV")});
+
+/* 公司资料库：72 家校招热门雇主（通用信息，批次以官方公告为准） */
+function CO(cat,name,nature,industry,hq,batch,majors,intro,color){
+return{cat:cat,name:name,nature:nature,industry:industry,hq:hq,batch:batch,
+majors:majors,intro:intro,color:color}}
+var COMPANIES=[
+/* 央国企 */
+CO("央国企","国家电网","央企","电力能源","北京","秋招 + 春招","电气工程、自动化、计算机、通信、财务","负责全国大部分地区电网建设与供电服务，电气类专业校招大户。","#007a6e"),
+CO("央国企","中国石油","央企","石油石化","北京","秋招 + 春招","石油工程、化学工程、机械、地质、财务","国内主要油气生产商之一，勘探、炼化、销售板块均有校招。","#c8102e"),
+CO("央国企","中国移动","央企","通信运营","北京","秋招 + 春招 + 实习","通信工程、计算机、电子信息、市场营销","国内用户规模最大的移动通信运营商，技术与市场岗位并重。","#0077b6"),
+CO("央国企","中国建筑","央企","建筑工程","北京","秋招 + 春招","土木工程、工程管理、建筑学、财务","全球规模领先的投资建设集团，房建、基建、地产板块齐全。","#005bac"),
+CO("央国企","中国中铁","央企","轨道交通建设","北京","秋招 + 春招","土木工程、桥梁工程、机械、电气","铁路与城市轨道交通建设主力，项目遍布全国及海外。","#b01e24"),
+CO("央国企","中国交建","央企","交通基础设施","北京","秋招 + 春招","土木工程、港口航道、机械、财务","公路、港口、桥梁等交通基建龙头，海外项目多。","#00539f"),
+CO("央国企","中国航天科技集团","央企","航天科技","北京","秋招为主","航空航天、机械、电子、计算机、材料","承担运载火箭、卫星等航天任务，研发岗位门槛高、含金量足。","#123a7d"),
+CO("央国企","中国商飞","央企","大飞机研制","上海","秋招 + 春招","航空工程、机械、材料、自动化、计算机","国产大飞机 C919 的研制主体，航空类专业对口度极高。","#0067ac"),
+CO("央国企","华润集团","央企","综合型企业","深圳","秋招 + 春招","财务、市场营销、医药、计算机、地产","业务横跨消费、医药、地产、能源，管培生项目受关注。","#8a6d1f"),
+CO("央国企","中粮集团","央企","粮油食品","北京","秋招 + 春招","食品科学、农学、国际贸易、财务、物流","国内粮油食品龙头，贸易与食品加工岗位适合农食品专业。","#5b8c2a"),
+CO("央国企","中国一汽","央企","汽车制造","长春","秋招 + 春招","车辆工程、机械、电气、计算机、材料","老牌汽车央企，红旗等品牌，智能网联方向扩招中。","#a6192e"),
+CO("央国企","中国宝武","央企","钢铁材料","上海","秋招 + 春招","冶金工程、材料、机械、电气、计算机","全球产量领先的钢铁集团，智能制造与新材料是重点。","#37474f"),
+/* 银行金融 */
+CO("银行金融","工商银行","国有大行","银行","北京","秋招 + 春招 + 实习","金融、经济、会计、计算机、法学","国内规模最大的商业银行，网点与岗位覆盖全国各城市。","#c7000b"),
+CO("银行金融","建设银行","国有大行","银行","北京","秋招 + 春招 + 实习","金融、会计、计算机、工程管理","基建金融见长，科技子公司建信金科招大量计算机人才。","#005baa"),
+CO("银行金融","农业银行","国有大行","银行","北京","秋招 + 春招 + 实习","金融、经济、会计、农学、计算机","县域网点覆盖广，想回家乡发展的同学机会多。","#009174"),
+CO("银行金融","中国银行","国有大行","银行","北京","秋招 + 春招 + 实习","金融、国际贸易、外语、计算机","国际化程度最高的国有大行，外语与跨境业务岗位有特色。","#a6093d"),
+CO("银行金融","交通银行","国有大行","银行","上海","秋招 + 春招 + 实习","金融、会计、计算机、数学","总部在上海的国有大行，长三角岗位集中。","#003087"),
+CO("银行金融","邮储银行","国有大行","银行","北京","秋招 + 春招","金融、经济、会计、计算机","网点数量居国内银行前列，城乡覆盖最广。","#007a33"),
+CO("银行金融","招商银行","股份制银行","银行","深圳","秋招 + 春招 + 实习","金融、计算机、数据、市场营销","零售银行标杆，金融科技投入大，待遇口碑较好。","#c8102e"),
+CO("银行金融","兴业银行","股份制银行","银行","福州","秋招 + 春招","金融、经济、会计、计算机","绿色金融与同业业务见长，福建及全国多地有岗。","#003da5"),
+CO("银行金融","中信证券","证券公司","证券","北京","秋招 + 实习","金融、会计、法学、数学、计算机","国内头部券商，投行、研究、财富管理岗位竞争激烈。","#8a1538"),
+CO("银行金融","国家开发银行","政策性银行","银行","北京","秋招为主","金融、经济、工程、法学、外语","政策性银行，不设营业网点，校招门槛高、稳定性强。","#7a1f1f"),
+CO("银行金融","中国人寿","保险集团","保险","北京","秋招 + 春招","保险、金融、精算、医学、计算机","国内寿险龙头，精算、核保、科技岗位均有校招。","#009444"),
+CO("银行金融","中国平安","综合金融集团","保险金融","深圳","秋招 + 春招 + 实习","金融、计算机、数据、医学、市场营销","保险、银行、投资综合金融集团，科技岗位数量大。","#e35205"),
+/* 互联网大厂 */
+CO("互联网大厂","字节跳动","民营企业","互联网内容平台","北京","秋招 + 春招 + 实习","计算机、数据、产品、运营、设计","抖音、今日头条等产品矩阵，实习转正通道成熟。","#1f2a5a"),
+CO("互联网大厂","腾讯","民营企业","互联网与游戏","深圳","秋招 + 春招 + 实习","计算机、产品、运营、设计、市场","微信、QQ 与游戏业务，校招分技术、产品、市场等大类。","#0052d9"),
+CO("互联网大厂","阿里巴巴","民营企业","电商与云计算","杭州","秋招 + 春招 + 实习","计算机、数据、产品、运营、供应链","淘宝天猫、阿里云等业务，杭州总部岗位最集中。","#e65c00"),
+CO("互联网大厂","百度","民营企业","人工智能与搜索","北京","秋招 + 春招 + 实习","计算机、人工智能、数据、产品","搜索与自动驾驶、文心大模型，AI 方向岗位多。","#2932e1"),
+CO("互联网大厂","京东","民营企业","电商与物流","北京","秋招 + 春招 + 实习","计算机、供应链、物流、运营、财务","自营电商加自建物流，供应链与采销岗位有特色。","#c81623"),
+CO("互联网大厂","美团","民营企业","本地生活服务","北京","秋招 + 春招 + 实习","计算机、数据、产品、运营、市场","外卖与到店业务，运营和商业分析岗位需求大。","#b8860b"),
+CO("互联网大厂","拼多多","民营企业","电商平台","上海","秋招 + 春招 + 实习","计算机、数据、产品、运营、供应链","电商与跨境业务 Temu 扩张快，节奏快、成长空间大。","#d9232e"),
+CO("互联网大厂","网易","民营企业","游戏与互联网","杭州","秋招 + 春招 + 实习","计算机、游戏策划、美术、运营","游戏业务为核心，云音乐、严选等产品线也有校招。","#b01e24"),
+CO("互联网大厂","快手","民营企业","短视频平台","北京","秋招 + 春招 + 实习","计算机、数据、产品、运营、内容","短视频与直播电商，算法与运营岗位并重。","#e64a19"),
+CO("互联网大厂","小红书","民营企业","内容社区","上海","秋招 + 春招 + 实习","产品、运营、数据、计算机、设计","生活方式社区，内容运营与商业化岗位受文科生欢迎。","#d81b3a"),
+CO("互联网大厂","哔哩哔哩","民营企业","视频社区","上海","秋招 + 春招 + 实习","计算机、运营、内容、设计、产品","年轻人聚集的视频社区，内容与社区运营是特色。","#0277bd"),
+CO("互联网大厂","携程","民营企业","在线旅游","上海","秋招 + 春招 + 实习","计算机、产品、运营、市场、外语","在线旅游龙头，国际业务岗位适合外语专业。","#1565c0"),
+/* 民企制造 */
+CO("民企制造","华为","民营企业","通信与智能终端","深圳","秋招 + 春招 + 实习","通信、电子、计算机、机械、材料","通信设备与终端龙头，研发岗位量大，校招竞争激烈。","#cf0a2c"),
+CO("民企制造","比亚迪","民营企业","新能源汽车","深圳","秋招 + 春招","车辆工程、机械、电气、材料、计算机","新能源汽车与电池双龙头，理工科校招规模大。","#b71c1c"),
+CO("民企制造","宁德时代","民营企业","新能源电池","宁德","秋招 + 春招","材料、化学、机械、电气、计算机","全球动力电池龙头，材料与电化学专业对口。","#0057b8"),
+CO("民企制造","美的集团","民营企业","家电制造","佛山","秋招 + 春招","机械、电气、自动化、计算机、市场营销","家电龙头并布局机器人与新能源，管培体系成熟。","#0099d8"),
+CO("民企制造","格力电器","民营企业","家电制造","珠海","秋招 + 春招","制冷、机械、电气、自动化、材料","空调龙头，研发与制造岗位集中在珠海等地。","#c8102e"),
+CO("民企制造","海尔智家","民营企业","家电与智慧家庭","青岛","秋招 + 春招","机械、电气、计算机、工业设计、市场","家电出海标杆，智慧家庭与海外业务岗位多。","#005aaa"),
+CO("民企制造","大疆创新","民营企业","无人机与智能硬件","深圳","秋招 + 春招 + 实习","自动化、电子、计算机、机械、光学","消费级无人机全球龙头，硬件研发岗位含金量高。","#333333"),
+CO("民企制造","吉利控股","民营企业","汽车制造","杭州","秋招 + 春招","车辆工程、机械、电气、计算机、设计","自主品牌车企代表，新能源与智能驾驶方向扩招。","#003087"),
+CO("民企制造","三一重工","民营企业","工程机械","长沙","秋招 + 春招","机械、电气、自动化、材料、国际贸易","工程机械龙头，海外业务占比高，外语加工程背景吃香。","#c8102e"),
+CO("民企制造","立讯精密","民营企业","消费电子制造","深圳","秋招 + 春招","电子、机械、自动化、材料、工业工程","消费电子精密制造龙头，工程与制造岗位量大。","#00539f"),
+CO("民企制造","小米集团","民营企业","智能硬件与汽车","北京","秋招 + 春招 + 实习","计算机、电子、机械、产品、运营","手机、IoT 与汽车业务，产品和运营岗位对文科生友好。","#e65c00"),
+CO("民企制造","顺丰控股","民营企业","物流快递","深圳","秋招 + 春招","物流管理、计算机、数据、运营、财务","国内快递龙头，物流规划与科技岗位有特色。","#1a1a2e"),
+/* 外企 */
+CO("外企","微软","外资企业","软件与云计算","北京（中国总部）","秋招 + 实习","计算机、数据、产品、市场","Office、Azure 与 AI 业务，实习转正机会多。","#0067b8"),
+CO("外企","谷歌","外资企业","互联网科技","北京 / 上海","秋招 + 实习","计算机、数据、产品","搜索、安卓与云业务，中国区校招以技术岗为主。","#3367d6"),
+CO("外企","苹果","外资企业","消费电子","上海（中国总部）","秋招 + 实习","电子、机械、供应链、运营、零售","iPhone 等硬件与供应链岗位，运营和零售管培受关注。","#333333"),
+CO("外企","亚马逊","外资企业","电商与云服务","北京（中国总部）","秋招 + 实习","计算机、数据、运营、供应链","AWS 云服务与跨境电商，技术和运营岗位并重。","#b85c00"),
+CO("外企","英特尔","外资企业","半导体","上海 / 北京","秋招 + 实习","电子、计算机、材料、自动化","芯片设计与制造，上海研发中心校招规模较大。","#0068b5"),
+CO("外企","英伟达","外资企业","人工智能芯片","上海 / 深圳","秋招 + 实习","计算机、电子、人工智能、数学","GPU 与 AI 计算龙头，算法和芯片岗位竞争激烈。","#4c7a00"),
+CO("外企","特斯拉","外资企业","新能源汽车","上海（超级工厂）","秋招 + 实习","车辆工程、机械、电气、自动化、供应链","上海超级工厂与销售服务体系，制造工程岗位多。","#cc0000"),
+CO("外企","西门子","外资企业","工业科技","北京（中国总部）","秋招 + 实习","电气、自动化、机械、计算机","工业自动化与数字化业务，工科管培项目成熟。","#009999"),
+CO("外企","宝洁","外资企业","日用消费品","广州（中国总部）","秋招 + 实习","市场营销、供应链、财务、数据、化学","快消管培标杆，市场与供应链岗位对专业限制少。","#003da5"),
+CO("外企","联合利华","外资企业","日用消费品","上海（中国总部）","秋招 + 实习","市场营销、供应链、食品、化学、财务","食品与个护快消巨头，UFLP 管培项目知名。","#005eb8"),
+CO("外企","雀巢","外资企业","食品饮料","北京（中国总部）","秋招 + 实习","食品科学、市场营销、供应链、财务","全球食品饮料龙头，食品专业与市场岗位对口。","#5d4037"),
+CO("外企","德勤","外资企业","专业服务","上海（中国总部）","秋招 + 春招 + 实习","会计、审计、财务、计算机、法学","四大会计师事务所之一，审计与咨询校招量大。","#4c7a00"),
+/* 事业单位 */
+CO("事业单位","新华社","事业单位","新闻通讯","北京","公开招聘（以公告为准）","新闻传播、中文、外语、计算机","国家通讯社，记者、编辑与新媒体岗位面向应届生招聘。","#b01e24"),
+CO("事业单位","人民日报社","事业单位","新闻出版","北京","公开招聘（以公告为准）","新闻传播、中文、政治学、计算机","中央党报，采编与新媒体岗位，文字功底要求高。","#c8102e"),
+CO("事业单位","中央广播电视总台","事业单位","广播电视","北京","公开招聘（以公告为准）","播音主持、新闻、编导、计算机","央视与央广合并组建，节目制作与技术岗位齐全。","#00539f"),
+CO("事业单位","中国科学院","事业单位","科学研究","北京","公开招聘（以公告为准）","物理、化学、生物、计算机、材料","国家自然科学研究机构，研究所遍布全国，科研岗为主。","#123a7d"),
+CO("事业单位","中国社会科学院","事业单位","人文社科研究","北京","公开招聘（以公告为准）","经济学、法学、历史学、哲学、文学","人文社会科学研究重镇，文科博士与硕士机会多。","#6d1f2c"),
+CO("事业单位","中国科学技术协会","事业单位","科技社团","北京","公开招聘（以公告为准）","理工科、新闻传播、公共管理","联系科技工作者的群团组织，科普与国际交流岗位有特色。","#007a6e"),
+CO("事业单位","国家图书馆","事业单位","图书馆与公共文化","北京","公开招聘（以公告为准）","图书馆学、历史学、中文、计算机","国家总书库，古籍保护、数字资源等岗位面向应届生。","#5d4037"),
+CO("事业单位","故宫博物院","事业单位","博物馆与文化遗产","北京","公开招聘（以公告为准）","历史学、文物保护、美术、建筑、计算机","世界文化遗产保护单位，文保与展览岗位竞争热烈。","#8a1538"),
+CO("事业单位","中国国家博物馆","事业单位","博物馆","北京","公开招聘（以公告为准）","历史学、考古、美术、新闻传播","国家级综合博物馆，展览策划与公众教育岗位为主。","#7a4a1f"),
+CO("事业单位","中国气象局","事业单位","气象服务","北京","公开招聘（以公告为准）","大气科学、计算机、数学、物理","全国气象系统招聘，省级气象局每年面向应届生招录。","#0277bd"),
+CO("事业单位","中国地震局","事业单位","防震减灾","北京","公开招聘（以公告为准）","地球物理、地质、土木、计算机","地震监测与灾害防御，系统内单位分布各省。","#37474f"),
+CO("事业单位","中国红十字会总会","事业单位","人道公益","北京","公开招聘（以公告为准）","公共管理、社会工作、医学、新闻传播","人道救助与公益组织，项目管理与传播岗位为主。","#c8102e")];
+var COMP_CATS=["全部","央国企","银行金融","互联网大厂","民企制造","外企","事业单位"];
+state.compCat="全部";state.compQuery="";
+function renderCompCats(){
+$("comp-cats").innerHTML=COMP_CATS.map(function(c){
+var n=c==="全部"?COMPANIES.length:
+COMPANIES.filter(function(x){return x.cat===c}).length;
+return '<button class="cat'+(state.compCat===c?" active":"")+'" data-compcat="'+c+'">'+
+c+" "+n+"</button>"}).join("");
+$("comp-cats").querySelectorAll("[data-compcat]").forEach(function(b){
+b.addEventListener("click",function(){state.compCat=b.dataset.compcat;
+renderCompCats();renderCompanies()})})}
+function renderCompanies(){
+var q=state.compQuery.trim().toLowerCase();
+var list=COMPANIES.filter(function(c){
+if(state.compCat!=="全部"&&c.cat!==state.compCat)return false;
+if(!q)return true;
+return (c.name+" "+c.cat+" "+c.nature+" "+c.industry+" "+c.hq+" "+c.majors+" "+c.intro)
+.toLowerCase().indexOf(q)>-1});
+$("comp-count").textContent="显示 "+list.length+" / "+COMPANIES.length+" 家";
+$("comp-empty").hidden=list.length>0;
+$("comp-grid").innerHTML=list.map(function(c){
+var inQueue=state.jobs.filter(function(j){
+return j.company===c.name&&j.status!=="已拒绝/放弃"}).length;
+return '<article class="comp-card">'+
+'<div class="comp-head"><div class="logo-mark" style="background:'+c.color+
+'" aria-hidden="true">'+esc(c.name.charAt(0))+"</div>"+
+"<div><b>"+esc(c.name)+'</b><div class="tags">'+
+'<span class="tag ok">'+esc(c.cat)+"</span>"+
+'<span class="tag info">'+esc(c.nature)+"</span>"+
+(inQueue?'<span class="tag warn">已在队列 ×'+inQueue+"</span>":"")+
+"</div></div></div>"+
+'<p class="comp-intro">'+esc(c.intro)+"</p>"+
+'<dl class="comp-meta">'+
+"<dt>行业</dt><dd>"+esc(c.industry)+"</dd>"+
+"<dt>总部</dt><dd>"+esc(c.hq)+"</dd>"+
+"<dt>校招批次</dt><dd>"+esc(c.batch)+"</dd>"+
+"<dt>适合专业</dt><dd>"+esc(c.majors)+"</dd></dl>"+
+'<div class="comp-actions">'+
+'<input type="text" placeholder="意向职位，如：产品运营" aria-label="'+esc(c.name)+'意向职位" data-comp-title>'+
+'<button class="btn small" data-comp-add="'+esc(c.name)+'">加入海投队列</button>'+
+'<button class="btn ghost small" data-comp-search="'+esc(c.name)+'">搜在招岗位</button>'+
+"</div></article>"}).join("");
+$("comp-grid").querySelectorAll("[data-comp-add]").forEach(function(b){
+b.addEventListener("click",function(){
+var card=b.closest(".comp-card");
+var title=card.querySelector("[data-comp-title]").value.trim()||"校招岗位";
+var comp=COMPANIES.filter(function(x){return x.name===b.dataset.compAdd})[0];
+if(addJob({company:comp.name,title:title,city:comp.hq.split("（")[0].split(" / ")[0],
+salary:"",source:"公司资料库",url:""}))renderCompanies()})});
+$("comp-grid").querySelectorAll("[data-comp-search]").forEach(function(b){
+b.addEventListener("click",function(){
+$("s-kw").value=b.dataset.compSearch;
+goTab("search");
+$("btn-gen-search").click()})})}
+$("comp-search").addEventListener("input",function(){
+state.compQuery=this.value;renderCompanies()});
+$("comp-clear").addEventListener("click",function(){
+state.compCat="全部";state.compQuery="";$("comp-search").value="";
+renderCompCats();renderCompanies()});
+renderCompCats();renderCompanies();
+
+/* 工作台概览 */
+function updateHome(){
+var today=state.jobs.filter(function(j){return j.appliedAt===todayStr()}).length;
+var goal=dailyGoal();
+$("ov-today").textContent=today+"/"+goal;
+$("ov-today-bar").style.width=Math.min(100,today/goal*100)+"%";
+var scored=state.jobs.filter(function(j){return j.score!=null})
+.concat(state.versions.map(function(v){return{score:v.score}}));
+if(scored.length){var avg=Math.round(scored.reduce(function(s,j){return s+j.score},0)/scored.length);
+$("ov-score").textContent=avg+" 分";$("ov-score-bar").style.width=avg+"%"}
+else{$("ov-score").textContent="—";$("ov-score-bar").style.width="0%"}
+var answered=Object.keys(state.quiz).length;
+if(answered){var right=Object.keys(state.quiz).filter(function(i){
+return state.quiz[i]===QUIZ[i].a}).length;
+var acc=Math.round(right/answered*100);
+$("ov-quiz").textContent=acc+"%";$("ov-quiz-bar").style.width=acc+"%"}
+else{$("ov-quiz").textContent="—";$("ov-quiz-bar").style.width="0%"}
+var interview=state.jobs.filter(function(j){return j.status==="面试中"}).length;
+var offer=state.jobs.filter(function(j){return j.status==="Offer"}).length;
+$("home-summary").textContent=state.jobs.length?
+"队列共 "+state.jobs.length+" 个岗位，今日已投 "+today+" 个，面试中 "+interview+
+" 个，Offer "+offer+" 个；简历版本库 "+state.versions.length+" 个版本；练习已答 "+
+answered+" 题。继续加油，逐个确认发送。":
+"队列里还没有岗位，先去「找岗位」搜一搜吧。"}
+</script>
+<script>
+"use strict";
+/* 大厂练习：全部原创模拟题，非任何公司原题 */
+function Q(cat,diff,q,opts,a,ex){return{cat:cat,diff:diff,q:q,opts:opts.split("|"),a:a,ex:ex}}
+var QUIZ=[
+/* 行测逻辑 15 */
+Q("行测逻辑","简单","「所有 A 都是 B，有些 B 是 C」由此必然能推出？","所有 A 都是 C|有些 A 是 C|有些 C 是 B|所有 C 都是 A",2,"「有些 B 是 C」可换位为「有些 C 是 B」。A 与 C 的关系无法确定。"),
+Q("行测逻辑","简单","甲比乙高，丙比甲高，三人中最高的是？","甲|乙|丙|无法确定",2,"丙>甲>乙，丙最高。排序题把关系链写出来最稳。"),
+Q("行测逻辑","中等","「如果下雨，那么地面会湿。」现在地面没有湿，可以推出？","下雨了|没有下雨|地面干了|无法推出",1,"逆否命题等价：地没湿 → 没下雨。肯定后件推不出前件，否定后件才能否定前件。"),
+Q("行测逻辑","中等","「只有努力，才能成功。」小明成功了，说明？","小明没努力|小明努力了|努力就能成功|无法确定",1,"「只有 P 才 Q」即 Q→P：成功→努力。注意它不保证努力一定成功。"),
+Q("行测逻辑","简单","医生∶医院，相当于教师∶？","学生|学校|课本|讲台",1,"人物与工作场所的对应关系。"),
+Q("行测逻辑","简单","书∶阅读，相当于歌∶？","歌手|聆听|舞台|歌词",1,"事物与其对应动作：读书、听歌。"),
+Q("行测逻辑","中等","30 人中喜欢数学的 18 人，喜欢英语的 15 人，两样都喜欢的 8 人，两样都不喜欢的有几人？","3 人|5 人|7 人|9 人",1,"至少喜欢一样 = 18+15−8=25，都不喜欢 = 30−25=5。容斥原理。"),
+Q("行测逻辑","中等","抽屉里有红、黄、蓝三种颜色的袜子（数量充足），闭眼至少摸出几只，才能保证有两只同色？","2 只|3 只|4 只|6 只",2,"最坏情况前 3 只各一种颜色，第 4 只必然与其中一只同色。抽屉原理。"),
+Q("行测逻辑","中等","4 个人排成一列，甲不站排头也不站排尾，有多少种排法？","8 种|12 种|16 种|24 种",1,"甲只能站中间 2 个位置，其余 3 人任意排 3!=6，共 2×6=12 种。"),
+Q("行测逻辑","困难","某公司称「用我们的产品，工作效率提升 50%」。以下哪项最能削弱该说法？","产品价格较高|测试对象本就是效率最高的员工|产品界面美观|竞品也在宣传",1,"样本选择偏差：拿最优秀的员工测试，提升可能来自人而非产品。"),
+Q("行测逻辑","困难","研究发现，常喝咖啡的人更长寿。以下哪项最能支持「咖啡有助于长寿」？","咖啡销量逐年上升|排除收入、运动等因素后，喝咖啡者仍更长寿|长寿老人喜欢喝茶|咖啡因能提神",1,"排除混杂因素后相关性仍成立，才更接近因果。"),
+Q("行测逻辑","中等","A 在 B 前面，C 在 A 前面，D 在最后面，四人顺序是？","C、A、B、D|C、B、A、D|A、C、B、D|B、A、C、D",0,"C<A<B，D 最后，即 C、A、B、D。"),
+Q("行测逻辑","中等","「机会成本」指为了得到某种东西而放弃的其他选择中价值最高者。下列属于机会成本的是？","买书花的 50 元|为备考放弃的兼职收入|书的印刷成本|图书馆的租金",1,"放弃的兼职收入正是备考的机会成本。定义判断题要对准关键词「放弃」。"),
+Q("行测逻辑","困难","甲、乙、丙三人，一人说真话两人说假话。甲说「乙说假话」，乙说「丙说假话」，丙说「甲乙都说假话」。说真话的是？","甲|乙|丙|无法确定",1,"逐个假设验证：只有乙说真话时自洽（甲假、丙假）。"),
+Q("行测逻辑","简单","下列成语与「多此一举」意思最接近的是？","雪中送炭|画蛇添足|亡羊补牢|锦上添花",1,"画蛇添足指做多余的事。锦上添花是褒义，注意感情色彩。"),
+/* 行测数量 15 */
+Q("行测数量","简单","数列：2，6，12，20，30，（ ）","36|40|42|44",2,"相邻差 4、6、8、10，下一个差 12，30+12=42。"),
+Q("行测数量","简单","某商品原价 200 元，先涨价 20%，再降价 20%，现价是？","200 元|196 元|192 元|198 元",2,"200×1.2=240，240×0.8=192。涨跌幅相同但基数不同。"),
+Q("行测数量","简单","一份工作甲单独做需 6 天，乙需 12 天，合作需几天？","3 天|4 天|5 天|9 天",1,"效率和=1/6+1/12=1/4，合作 4 天。"),
+Q("行测数量","中等","一辆车前半程速度 40 km/h，后半程 60 km/h，全程平均速度是？","48 km/h|50 km/h|52 km/h|45 km/h",0,"平均速度=总路程/总时间，设半程 s：2s/(s/40+s/60)=48。不是简单取平均。"),
+Q("行测数量","中等","某商品进价 80 元，标价 120 元，打八折出售，利润是？","16 元|24 元|32 元|40 元",0,"售价 120×0.8=96，利润 96−80=16 元。"),
+Q("行测数量","中等","父亲今年 40 岁，儿子 10 岁，几年后父亲年龄是儿子的 3 倍？","3 年|5 年|10 年|15 年",1,"设 x 年后：40+x=3(10+x)，解得 x=5。"),
+Q("行测数量","简单","1 到 100 所有整数之和是？","4950|5000|5050|5100",2,"(1+100)×100÷2=5050。高斯求和。"),
+Q("行测数量","中等","袋中有 3 个红球 2 个白球，随机摸一个是红球的概率？","2/5|3/5|1/2|3/2",1,"红球 3 个共 5 个，概率 3/5。"),
+Q("行测数量","简单","正方形边长扩大到原来的 2 倍，面积扩大到原来的？","2 倍|3 倍|4 倍|8 倍",2,"面积与边长平方成正比，2²=4 倍。"),
+Q("行测数量","中等","5 个数平均数是 20，去掉一个数后平均数是 18，去掉的数是？","26|28|30|32",1,"总和 100，去掉后总和 72，去掉 28。"),
+Q("行测数量","中等","浓度 20% 的盐水 100 克，加入多少克水后浓度变为 10%？","50 克|100 克|150 克|200 克",1,"盐 20 克不变，10% 时总重 200 克，需加水 100 克。"),
+Q("行测数量","困难","数列：1，1，2，3，5，8，（ ）","11|12|13|15",2,"斐波那契数列，每项等于前两项之和，5+8=13。"),
+Q("行测数量","困难","某工程队 10 人 10 天完成工程的一半，剩下一半要在 5 天内完成，需增加几人？","5 人|10 人|15 人|20 人",1,"一半工程量=10×10=100 人天，5 天需 20 人，增加 10 人。"),
+Q("行测数量","中等","时钟 3 点整，时针与分针的夹角是？","60°|75°|90°|120°",2,"3 点整分针指 12、时针指 3，相差 3 格×30°=90°。"),
+Q("行测数量","简单","一本书 300 页，每天看 25 页，几天看完？","10 天|11 天|12 天|15 天",2,"300÷25=12 天。"),
+/* 行测言语 15 */
+Q("行测言语","简单","下列词语中，没有错别字的是？","再接再励|迫不及待|走头无路|一愁莫展",1,"迫不及待正确。其余应为再接再厉、走投无路、一筹莫展。"),
+Q("行测言语","简单","「他做事总是___，从不拖泥带水。」填入最恰当的是？","犹豫不决|雷厉风行|慢条斯理|瞻前顾后",1,"雷厉风行形容办事果断迅速，与后文呼应。"),
+Q("行测言语","中等","下列句子没有语病的是？","通过这次活动，使我受益匪浅|他的写作水平明显改进了|我们要发扬艰苦奋斗的精神|大约有三十人左右参加",2,"A 缺主语，B 搭配不当（水平提高），D「大约…左右」重复。"),
+Q("行测言语","简单","「亡羊补牢」比喻？","损失后及时补救|为时已晚无法挽回|提前做好预防|因小失大",0,"亡羊补牢，未为晚也：出问题后及时补救。"),
+Q("行测言语","中等","与「精益求精」意思最接近的是？","锦上添花|好上加好|雪中送炭|画龙点睛",1,"精益求精指已经很好还求更好，即好上加好。"),
+Q("行测言语","简单","「这篇文章___深刻，读后令人深思。」最恰当的是？","内含|内涵|含意|含义",1,"内涵指内在的涵养/内容，此处作名词主语用「内涵」。"),
+Q("行测言语","中等","下列成语使用恰当的是？","他处心积虑地帮助同学|这件衣服美轮美奂|他做事半途而废，值得学习|会议气氛热烈，大家畅所欲言",3,"处心积虑含贬义，美轮美奂形容建筑，半途而废是贬义。"),
+Q("行测言语","简单","「春风又绿江南岸」中「绿」字妙在？","写出颜色|化静为动，写出春意渐染|押韵|字数整齐",1,"「绿」作动词，把春天到来的过程写活了。"),
+Q("行测言语","中等","一段文字先讲现象、再分析原因、最后提对策，其结构是？","总分|分总|递进|并列",2,"现象→原因→对策层层深入，是递进结构。"),
+Q("行测言语","简单","「不胫而走」形容？","跑得很快|消息传播迅速|没有腿也能走|行动迟缓",1,"不胫而走比喻消息无须推行就迅速传播。"),
+Q("行测言语","中等","「他不仅学习好，___体育也棒。」填入最恰当的是？","而且|但是|因为|所以",0,"「不仅…而且」是递进关联词搭配。"),
+Q("行测言语","困难","「君子和而不同」强调的是？","完全一致|和谐相处但保留独立见解|随波逐流|互不往来",1,"和而不同：能和谐共处，又不盲从附和。"),
+Q("行测言语","简单","下列词语感情色彩为褒义的是？","果断|武断|独断|专断",0,"果断是褒义，其余三词含贬义。"),
+Q("行测言语","中等","「这本书我看了三遍，___很有收获。」最恰当的是？","每次都|从来都|一直都|向来都",0,"「每次都」与「三遍」对应，强调每一次。"),
+Q("行测言语","困难","概括段落主旨时，最应该关注的是？","生动的例子|首尾句和转折句|具体的数字|修辞手法",1,"主旨常在首尾或「但是/然而」之后，例子数字是为观点服务的。"),
+/* 编程基础 15 */
+Q("编程基础","简单","在 JavaScript 中，typeof null 的结果是？","\"null\"|\"object\"|\"undefined\"|\"boolean\"",1,"JS 历史遗留问题：typeof null 等于 object，面试高频。"),
+Q("编程基础","简单","二分查找的时间复杂度是？","O(n)|O(n²)|O(log n)|O(1)",2,"每次范围减半，O(log n)，前提是数据有序。"),
+Q("编程基础","简单","下列哪种数据结构遵循「先进先出」？","栈|队列|二叉树|哈希表",1,"队列 FIFO；栈 LIFO 后进先出。"),
+Q("编程基础","简单","HTTP 状态码 404 表示？","服务器错误|请求成功|资源未找到|需要登录",2,"2xx 成功，3xx 重定向，4xx 客户端错误，5xx 服务器错误。"),
+Q("编程基础","中等","SQL 中筛选分组后结果的关键字是？","WHERE|HAVING|ORDER BY|LIMIT",1,"WHERE 筛行（分组前），HAVING 筛组（GROUP BY 后）。"),
+Q("编程基础","中等","Git 中把本地提交推送到远程仓库的命令是？","git pull|git push|git clone|git status",1,"push 推送，pull 拉取，clone 克隆，status 查看状态。"),
+Q("编程基础","简单","CSS 中让元素水平居中（块级、定宽）常用？","margin: 0 auto|float: center|align: center|position: center",0,"定宽块级元素 margin 左右 auto 即可水平居中。"),
+Q("编程基础","中等","数组长度为 n，冒泡排序最坏时间复杂度？","O(n)|O(n log n)|O(n²)|O(log n)",2,"冒泡两两比较约 n²/2 次，O(n²)。"),
+Q("编程基础","中等","递归函数必须具备的是？","循环|终止条件|全局变量|返回值类型",1,"没有终止条件会无限递归导致栈溢出。"),
+Q("编程基础","中等","TCP 与 UDP 的主要区别是？","TCP 更快|TCP 可靠有序，UDP 不保证送达|UDP 更可靠|两者无区别",1,"TCP 三次握手保证可靠；UDP 快但不保证，适合直播/游戏。"),
+Q("编程基础","简单","下列哪个是合法的变量名（多数语言）？","2name|user_name|user-name|class",1,"不能数字开头、不能含连字符、不能用关键字。"),
+Q("编程基础","困难","数据库索引的主要作用是？","节省空间|加快查询速度|加密数据|自动备份",1,"索引像书的目录，用空间换查询时间；写多读少时慎加。"),
+Q("编程基础","中等","二进制 1010 转换成十进制是？","8|10|12|14",1,"1×8+0×4+1×2+0=10。"),
+Q("编程基础","困难","JS 中 == 与 === 的区别是？","无区别|=== 不做类型转换，更严格|== 更严格|=== 只比类型",1,"== 会隐式转换（'1'==1 为真），=== 类型值都比。"),
+Q("编程基础","中等","面向对象三大特性是？","封装、继承、多态|增删改查|编译、运行、调试|输入、处理、输出",0,"封装隐藏细节，继承复用代码，多态同一接口不同实现。"),
+/* 产品运营 15 */
+Q("产品运营","简单","日活 10 万、次日留存率 40% 指？","第二天新增 4 万|当天活跃用户中 4 万次日仍活跃|卸载 6 万|付费占 40%",1,"次日留存率=次日仍活跃÷当日活跃。"),
+Q("产品运营","简单","漏斗分析最适合发现？","用户年龄分布|转化环节哪一步流失最严重|服务器速度|竞品定价",1,"曝光→点击→下单→支付逐层拆，哪层掉得多先优化哪层。"),
+Q("产品运营","中等","A/B 测试最关键的原则是？","同时改多个变量|只改一个变量、随机分组|样本越小越快|凭感觉选",1,"一次只变一个变量才能归因，随机分组保证可比。"),
+Q("产品运营","简单","新用户注册转化率低，优先排查？","logo 颜色|注册步骤是否过长、验证码是否难收|办公地点|创始人背景",1,"转化问题先看路径摩擦：步骤、必填项、验证码到达率。"),
+Q("产品运营","中等","「北极星指标」指？","公司市值|最能代表产品核心价值的单一指标|员工人数|广告收入",1,"如电商成交额、社交 App 日活，团队围绕它对齐。"),
+Q("产品运营","中等","DAU/MAU 比值主要反映？","收入|用户粘性/活跃度|下载量|客单价",1,"比值越高，月活用户中每天来的比例越高，粘性越强。"),
+Q("产品运营","中等","获客成本 CAC = ？","总收入÷用户数|推广总花费÷新增用户数|客单价×复购率|日活÷月活",1,"花了多少钱带来一个新用户，要和用户终身价值对比。"),
+Q("产品运营","简单","MVP 指？","最有价值球员|最小可行产品|最高价格|主视觉设计",1,"先用最小功能验证需求，再迭代，避免闭门造车。"),
+Q("产品运营","中等","用户流失率突然升高，第一步应该？","立刻降价|分渠道/版本/人群定位流失来源|换 logo|招更多销售",1,"先定位是哪个渠道、版本、人群在流失，再对症下药。"),
+Q("产品运营","简单","私域流量指？","买来的广告位|品牌自己可反复触达的用户池（如社群、公众号）|搜索引擎排名|线下门店",1,"私域可免费反复触达，公域（如信息流广告）每次都要付费。"),
+Q("产品运营","困难","GMV 与实际收入的区别是？","无区别|GMV 是成交总额，含未支付/退款，收入是实收|GMV 更小|收入含税前",1,"GMV 口径宽，看规模；收入看真金白银，两者别混。"),
+Q("产品运营","中等","NPS（净推荐值）通过什么问题测？","你会复购吗|你有多大可能推荐给朋友（0-10 分）|价格贵吗|界面好看吗",1,"9-10 分推荐者减 0-6 分贬损者占比，即 NPS。"),
+Q("产品运营","中等","做活动策划，最先要明确的是？","奖品|活动目标和目标人群|海报文案|发布时间",1,"目标（拉新/促活/转化）和人群决定玩法与渠道。"),
+Q("产品运营","困难","某功能上线后留存升、但新用户转化降，合理的判断是？","立刻下线|分新老用户看数据，可能对老用户好但增加新手门槛|数据错了|不用管",1,"分群分析：同一改动对不同人群影响可能相反。"),
+Q("产品运营","简单","SEO 指？","付费广告|搜索引擎优化，靠内容获得免费排名流量|社交媒体运营|邮件营销",1,"SEO 靠内容与结构优化自然排名，SEM 是付费搜索广告。"),
+/* HR面试 15 */
+Q("HR面试","简单","自我介绍最合适的时长和结构是？","越长越好|1-2 分钟：背景+优势+与岗位的匹配|只报姓名学校|背简历全文",1,"HR 听的是「你为什么适合这个岗位」，不是复述简历。"),
+Q("HR面试","简单","被问「为什么想来我们公司」，最好回答？","离家近|结合公司业务和岗位，说明自己的匹配与期待|工资高|随便投的",1,"提前研究公司产品/业务，把个人规划和岗位连起来。"),
+Q("HR面试","中等","被问缺点，合适的答法是？","我没有缺点|说一个真实但不致命的缺点+正在如何改进|我太追求完美了|我不擅长这个岗位的核心技能",1,"真实+改进措施最可信；别碰岗位核心能力。"),
+Q("HR面试","中等","与同事意见冲突时，你会？","坚持己见到底|先听对方理由，用数据和目标对齐，必要时请上级裁决|直接吵一架|默默放弃所有想法",1,"面试官看的是协作与解决问题的能力。"),
+Q("HR面试","中等","被问「能接受加班吗」，稳妥答法？","完全不能|项目需要时可以配合，也会通过提高效率减少无效加班|天天加班没问题|反问加班费多少",1,"表态配合+强调效率，既真实又不显得排斥。"),
+Q("HR面试","困难","谈薪资时较好的做法是？","报一个远高于市场的数|先了解市场行情，给出合理区间并说明依据|说随便给|威胁不给就走",1,"用市场数据和自身价值支撑区间，留谈判空间。"),
+Q("HR面试","中等","讲一次失败经历，重点应该放在？","全是别人的错|复盘原因+学到了什么+后来如何避免|一笔带过|情绪宣泄",1,"STAR 讲清，落点在成长，面试官看抗压与反思。"),
+Q("HR面试","简单","被问职业规划，应届生较好的回答？","三年当总监|1-3 年深耕岗位技能，逐步承担更多职责|没想过|干两年就跳槽",1,"务实分阶段，和岗位成长路径对齐。"),
+Q("HR面试","中等","面试最后反问环节，适合问？","工资几号发|团队结构、岗位前三个月的主要目标、成长路径|能不能不加班|面试官私人问题",1,"反问体现你对岗位的认真程度，问业务与成长。"),
+Q("HR面试","简单","面试迟到或临时有事，正确做法是？","直接不去|提前联系面试官说明并改期|迟到后装作没事|让朋友替去",1,"提前沟通是基本职业素养，爽约基本进黑名单。"),
+Q("HR面试","困难","手里有多个 Offer 难以抉择，决策框架是？","只看工资最高|综合岗位成长、行业、城市、团队、薪资权重打分|听朋友的|拖到过期",1,"列权重打分，把长期成长放在重要位置。"),
+Q("HR面试","中等","被问「你还有什么要补充的吗」，可以？","没有了|补充一个与岗位相关的亮点经历或表达意愿|重复自我介绍|问结果什么时候出",1,"最后一次展示匹配度的机会，别浪费。"),
+Q("HR面试","简单","群面（无领导小组讨论）中较好的表现是？","抢话最多|倾听+推动进程+贡献结构化观点|全程沉默|否定所有人",1,"面试官看协作、逻辑与推动力，不是音量。"),
+Q("HR面试","中等","简历有空窗期被问起，合适答法？","编一段经历|如实说明期间的学习/备考/照顾家人，并展示收获|回避不答|说在家躺平",1,"诚实+有收获即可，编造被背调发现更致命。"),
+Q("HR面试","困难","被问到完全不会的问题时？","胡编一个答案|承认不了解，说出思考路径和相近经验，表达学习意愿|沉默|反问面试官",1,"诚实+思路比硬编强，面试官在看学习能力。"),
+/* 行测逻辑 追加 10 */
+Q("行测逻辑","简单","所有经理都是员工，有些员工是党员。由此必然能推出？","所有党员都是经理|有些经理是党员|有些员工是经理|所有员工都是经理",2,"经理是员工的子集，所以有些员工是经理。经理与党员的关系无法确定。"),
+Q("行测逻辑","简单","甲比乙高，乙比丙高，丁比甲高，四人中最高的是？","甲|乙|丙|丁",3,"丁>甲>乙>丙，丁最高。"),
+Q("行测逻辑","中等","「只有通过笔试，才能进入面试。」小王进入了面试，说明？","小王没通过笔试|小王通过了笔试|通过笔试就一定进面试|无法确定",1,"「只有 P 才 Q」即 Q→P：进面试→通过笔试。"),
+Q("行测逻辑","简单","钢笔∶书写，相当于剪刀∶？","锋利|裁剪|布料|文具",1,"工具与其主要功能对应。"),
+Q("行测逻辑","中等","森林∶树木，相当于人群∶？","广场|个人|热闹|队伍",1,"整体与组成部分的关系。"),
+Q("行测逻辑","困难","某班换用新教法后平均分明显提升，校方称新教法有效。以下哪项最能削弱？","新教法需要更多备课时间|同期试卷难度明显降低|其他班没换教法|学生喜欢新教法",1,"试卷变简单同样能解释分数提升，属于替代原因削弱。"),
+Q("行测逻辑","中等","字母序列：A，C，F，J，O，（ ）","T|U|V|W",1,"间隔依次为 2、3、4、5，下一个间隔 6，O 后第 6 个是 U。"),
+Q("行测逻辑","困难","甲、乙、丙三人中一人拿了钥匙，只有一人说真话。甲说「不是我」，乙说「是甲」，丙说「不是我」。拿钥匙的是？","甲|乙|丙|无法确定",2,"逐个假设：只有丙拿时，甲真、乙假、丙假，恰好一人说真话。"),
+Q("行测逻辑","中等","公共物品指既不排他也不竞争的物品。下列属于公共物品的是？","私人汽车|街道上的路灯|付费视频会员|限量球鞋",1,"路灯人人可用、用的人多不影响别人，符合定义。"),
+Q("行测逻辑","中等","有些学生喜欢足球，所有喜欢足球的人都喜欢运动。由此必然能推出？","所有学生都喜欢运动|有些学生喜欢运动|喜欢运动的都是学生|学生都不喜欢足球",1,"喜欢足球的那部分学生必然喜欢运动。"),
+/* 行测数量 追加 10 */
+Q("行测数量","简单","数列：3，9，27，81，（ ）","162|243|324|729",1,"每项乘 3，81×3=243。"),
+Q("行测数量","简单","36 和 48 的最大公约数是？","6|8|12|18",2,"36=12×3，48=12×4，最大公约数 12。"),
+Q("行测数量","中等","甲、乙两地相距 300 千米，两车相向而行，速度分别为 40 和 60 千米/时，几小时相遇？","2 小时|2.5 小时|3 小时|5 小时",2,"相遇时间=路程÷速度和=300÷100=3 小时。"),
+Q("行测数量","简单","商品进价 50 元，售价 65 元，利润率是？","15%|23%|30%|65%",2,"利润 15 元，利润率=15÷50=30%。"),
+Q("行测数量","中等","圆的半径为 3，面积约为？（π 取 3.14）","18.84|28.26|37.68|9.42",1,"面积=π×3²=9π≈28.26。"),
+Q("行测数量","困难","袋中有 3 个红球 2 个白球，随机摸出 2 个，都是红球的概率是？","3/5|3/10|1/5|6/25",1,"C(3,2)÷C(5,2)=3÷10=3/10。"),
+Q("行测数量","简单","等差数列首项 2、公差 3，第 10 项是？","26|29|32|35",1,"2+(10−1)×3=29。"),
+Q("行测数量","中等","鸡兔同笼，头共 10 个、脚共 28 只，鸡有几只？","4 只|5 只|6 只|7 只",2,"设鸡 x 只：2x+4(10−x)=28，解得 x=6。"),
+Q("行测数量","简单","1/2 + 1/3 + 1/6 = ？","5/6|1|7/6|2/3",1,"通分：3/6+2/6+1/6=1。"),
+Q("行测数量","简单","某班男生与女生人数比为 3∶2，全班 50 人，女生有几人？","15 人|20 人|25 人|30 人",1,"女生占 2/5，50×2/5=20 人。"),
+/* 行测言语 追加 10 */
+Q("行测言语","简单","下列词语中，没有错别字的是？","莫明其妙|一丝不苟|变本加利|金榜提名",1,"一丝不苟正确。其余应为莫名其妙、变本加厉、金榜题名。"),
+Q("行测言语","简单","「这个方案___可行，建议尽快推进。」填入最恰当的是？","切实|确实是|实在的|真实",0,"「切实可行」是固定搭配。"),
+Q("行测言语","简单","「守株待兔」比喻？","勤劳致富|不主动努力，存侥幸心理等待机会|未雨绸缪|亡羊补牢",1,"守株待兔指不主动努力、侥幸等待。"),
+Q("行测言语","中等","下列句子没有语病的是？","他的学习态度有了明显提高|通过努力，成绩终于提高了|我校有大约五十人左右获奖|他把作业写完了吗？是的，写完了作业",1,"A 搭配不当（态度端正/成绩提高），C「大约…左右」重复，D 赘余。"),
+Q("行测言语","简单","与「敏捷」意思最接近的是？","迟钝|灵敏|笨拙|缓慢",1,"敏捷与灵敏近义。"),
+Q("行测言语","简单","「___任务艰巨，___大家齐心协力完成了。」填入最恰当的是？","因为…所以|虽然…但是|如果…就|不仅…而且",1,"前后是转折关系，用「虽然…但是」。"),
+Q("行测言语","中等","「刷题数量固然重要，但更重要的是复盘错题。」这句话强调的是？","刷题数量|复盘错题|两者都不重要|考试难度",1,"转折词「但」之后是强调重点。"),
+Q("行测言语","简单","「斟酌」的意思是？","倒酒|仔细考虑|争吵|犹豫不决",1,"斟酌指仔细考虑、反复权衡。"),
+Q("行测言语","困难","①他因此被评为优秀员工 ②小李主动承担了最难的项目 ③并在三个月内高质量交付 ④领导对他刮目相看。正确顺序是？","②③④①|①②③④|②①③④|④②③①",0,"先承担项目，再交付，然后领导认可，最后评优，因果链完整。"),
+Q("行测言语","中等","下列词语中，感情色彩为贬义的是？","侃侃而谈|夸夸其谈|娓娓道来|畅所欲言",1,"夸夸其谈指说话浮夸不切实际，是贬义。"),
+/* 编程基础 追加 10 */
+Q("编程基础","简单","Python 中向列表末尾添加元素的方法是？","add()|append()|push()|insert_end()",1,"list.append(x) 在末尾添加；push 是 JavaScript 数组的方法。"),
+Q("编程基础","中等","HTTP 中 GET 与 POST 的主要区别是？","GET 更安全|GET 参数在 URL 中、适合查询；POST 数据在请求体、适合提交|POST 不能传数据|两者完全相同",1,"GET 可缓存可收藏，POST 适合登录、提交表单等。"),
+Q("编程基础","简单","数据库中主键的作用是？","加密数据|唯一标识每行记录|加快备份|限制表大小",1,"主键唯一且非空，是定位一行数据的身份证。"),
+Q("编程基础","中等","检查括号是否匹配，最适合用哪种数据结构？","队列|栈|链表|哈希表",1,"左括号入栈、右括号与栈顶配对，后进先出正合适。"),
+Q("编程基础","困难","哈希表发生「哈希冲突」是指？","数据丢失|两个不同的键算出同一个存储位置|查询太快|内存不足",1,"冲突不可避免，常用链地址法或开放寻址解决。"),
+Q("编程基础","简单","CSS Flex 布局中，justify-content 控制的是？","垂直方向对齐|主轴方向的排列|字体大小|元素层级",1,"justify-content 管主轴，align-items 管交叉轴。"),
+Q("编程基础","中等","JavaScript 中 arr.map(fn) 的作用是？","原地修改数组|对每个元素执行 fn，返回新数组|删除元素|排序",1,"map 不改变原数组，返回映射后的新数组。"),
+Q("编程基础","困难","二叉树前序遍历的顺序是？","左、根、右|根、左、右|左、右、根|右、根、左",1,"前序：根→左→右；中序左根右，后序左右根。"),
+Q("编程基础","中等","进程与线程的区别是？","线程更占资源|进程是资源分配单位，线程是 CPU 调度单位，同一进程内线程共享内存|进程不能通信|两者无区别",1,"一个进程可包含多个线程，线程间共享进程资源。"),
+Q("编程基础","简单","Git 中查看或创建分支的命令是？","git branch|git commit|git log|git diff",0,"git branch 列出分支，git branch 名字 创建新分支。"),
+/* 产品运营 追加 10 */
+Q("产品运营","简单","广告曝光 1000 次、带来下单 50 次，下单转化率是？","0.5%|5%|50%|20%",1,"50÷1000=5%。"),
+Q("产品运营","中等","「同期群分析」主要用来？","看用户年龄|追踪同一批新用户随时间的留存变化|统计服务器负载|比较竞品价格",1,"把同一天注册的用户看作一群，观察他们后续留存曲线。"),
+Q("产品运营","简单","用户画像的作用是？","给用户拍照|用标签刻画目标用户特征，指导运营与产品决策|统计下载量|替代用户调研的全部工作",1,"画像是决策工具，但不能替代真实调研。"),
+Q("产品运营","困难","用户从广告点击、到注册、隔天才下单，归因时要注意？","只算最后一次点击就够了|不同归因模型（首次/末次/线性）结论不同，要选定口径并保持一致|不用归因|只看曝光量",1,"归因口径决定渠道预算分配，必须事先统一。"),
+Q("产品运营","中等","AARRR 增长模型的第一环是？","留存|获客（Acquisition）|收入|推荐",1,"获客→激活→留存→收入→推荐。"),
+Q("产品运营","简单","客单价的计算方式是？","总收入÷订单数|总收入÷访客数|订单数÷访客数|总成本÷订单数",0,"客单价=成交总金额÷成交订单数。"),
+Q("产品运营","简单","复购率指？","新用户占比|一段时间内重复购买用户占购买用户的比例|退货比例|点击率",1,"复购率越高，用户忠诚度和产品价值越好。"),
+Q("产品运营","中等","内容运营选题最应该依据？","编辑个人喜好|目标用户需求与热点结合，并用数据复盘|字数越长越好|模仿竞品标题",1,"选题服务于用户需求，效果用打开率、转化等数据验证。"),
+Q("产品运营","中等","活动 ROI = ？","活动收入÷活动成本|活动成本÷收入|参与人数÷曝光人数|奖品价值÷人数",0,"ROI 大于 1 才赚钱，还要算人力等隐性成本。"),
+Q("产品运营","困难","RFM 模型中，R、F、M 分别指？","收入、粉丝、市场|最近购买时间、购买频次、购买金额|注册、访问、购买|留存、转化、收入",1,"RFM 用三维度给用户分层，指导精细化运营。"),
+/* HR面试 追加 10 */
+Q("HR面试","中等","介绍项目经历时，最有说服力的结构是？","只讲技术名词|背景—你的职责—行动—量化结果（STAR）|从入学讲起|只讲团队功劳",1,"STAR 让面试官听清你做了什么、带来什么结果。"),
+Q("HR面试","中等","回答薪资期望前，最应该先做的是？","随口报一个数|调研该岗位的市场薪资范围，结合自身情况给出区间|报得越高越好|说完全不在意薪资",1,"有依据的区间既专业又留谈判空间。"),
+Q("HR面试","简单","收到拒信后，较好的做法是？","质问面试官|礼貌回复感谢，保持联系，复盘本次表现|在网上吐槽公司|从此不再投这家公司",1,"保持职业形象，未来还有机会；复盘比抱怨有用。"),
+Q("HR面试","简单","面试前了解公司，最低限度要知道？","老板的私人生活|公司主营业务、主要产品、岗位职责|公司股价每天涨跌|面试官的家庭情况",1,"业务、产品、岗位三件事说得清，才显得有备而来。"),
+Q("HR面试","中等","团队成员拖慢进度，你会？","直接向领导告状|先沟通了解原因，协商分工与节点，必要时再升级求助|自己全做完并抱怨|跟着一起拖",1,"先协作解决，升级是最后手段，面试官看协作意识。"),
+Q("HR面试","中等","被问「能接受出差吗」，稳妥答法是？","完全不能|岗位需要时可以配合，也会提前安排好手头工作|随便，怎样都行|反问出差补贴多少",1,"表态配合+说明安排，既真实又职业。"),
+Q("HR面试","困难","跨专业求职被问「专业不对口怎么办」，较好的回答是？","回避这个问题|说明可迁移能力（数据、沟通、项目经验）+ 已做的补课与作品|说专业不重要|承诺入职后再学",1,"用可迁移能力和实际行动证明匹配度。"),
+Q("HR面试","简单","实习面试被问「有转正意愿吗」，合适的回答？","没有，混个证明|有意愿，希望通过实习深入了解业务、争取转正机会|看工资再说|不知道",1,"表达意愿并说明想深入业务，企业更愿意培养。"),
+Q("HR面试","中等","工作中被领导批评，合适的反应是？","当场顶撞|先听完、确认问题，复盘改进并及时反馈结果|消极怠工|向同事抱怨领导",1,"接受反馈并闭环，是职场成熟度的体现。"),
+Q("HR面试","困难","手上有 Offer 截止日期临近、另一家还没结果，合适做法是？","拖着不回复|礼貌向已发 Offer 的公司申请适当延期，同时催另一家尽快出结果|同时签两家三方|直接放弃所有",1,"申请延期是常规操作；同时签多家三方有违约风险。")
+];
+var CATS=["全部","行测逻辑","行测数量","行测言语","编程基础","产品运营","HR面试"];
+var DIFF_TAG={"简单":"ok","中等":"warn","困难":"miss"};
+function renderCats(){
+$("cat-row").innerHTML=CATS.map(function(c){
+var total=c==="全部"?QUIZ.length:QUIZ.filter(function(q){return q.cat===c}).length;
+var done=QUIZ.filter(function(q,i){return (c==="全部"||q.cat===c)&&state.quiz[i]!=null}).length;
+return '<button class="cat'+(state.cat===c?" active":"")+'" data-cat="'+c+'">'+c+" "+done+"/"+total+"</button>"}).join("");
+$("cat-row").querySelectorAll("[data-cat]").forEach(function(b){
+b.addEventListener("click",function(){state.cat=b.dataset.cat;state.qview="all";renderQuiz()})})}
+function qCard(q,i,examMode){
+var picked=examMode?(state.exam?state.exam.answers[i]:null):state.quiz[i];
+var opts=q.opts.map(function(o,oi){
+var cls="opt";
+if(examMode){if(picked===oi)cls+=" picked"}
+else if(picked!=null){if(oi===q.a)cls+=" right";else if(oi===picked)cls+=" wrong"}
+return '<button class="'+cls+'" data-q="'+i+'" data-o="'+oi+'">'+"ABCD"[oi]+". "+esc(o)+"</button>"}).join("");
+var ex=(!examMode&&picked!=null)?'<div class="explain show">'+
+(picked===q.a?"✅ 答对了。":"❌ 答错了，正确答案是 "+"ABCD"[q.a]+"。")+esc(q.ex)+"</div>":"";
+var fav=examMode?"":'<button class="fav'+(state.fav[i]?" on":"")+'" data-fav="'+i+'">'+
+(state.fav[i]?"⭐ 已收藏":"☆ 收藏")+"</button>";
+return '<div class="q"><div class="qmeta"><span class="tag info">'+esc(q.cat)+'</span>'+
+'<span class="tag '+DIFF_TAG[q.diff]+'">'+q.diff+'</span><span>第 '+(i+1)+" 题 · 模拟题</span>"+fav+
+"</div><p>"+esc(q.q)+"</p>"+opts+ex+"</div>"}
+function renderQuiz(){
+$("quiz-total").textContent=QUIZ.length;
+renderCats();
+var answered=Object.keys(state.quiz).length;
+var right=Object.keys(state.quiz).filter(function(i){return state.quiz[i]===QUIZ[i].a}).length;
+$("quiz-progress").textContent="已答 "+answered+"/"+QUIZ.length+" 题，答对 "+right+" 题"+
+(answered?"，正确率 "+Math.round(right/answered*100)+"%":"");
+$("wrong-count").textContent="错题 "+Object.keys(state.wrong).length;
+$("fav-count").textContent="收藏 "+Object.keys(state.fav).length;
+var idx=QUIZ.map(function(q,i){return i}).filter(function(i){
+if(state.qview==="fav")return state.fav[i];
+if(state.qview==="wrong")return state.wrong[i];
+return state.cat==="全部"||QUIZ[i].cat===state.cat});
+$("quiz-list").innerHTML=idx.length?idx.map(function(i){return qCard(QUIZ[i],i,false)}).join(""):
+'<div class="empty">'+(state.qview==="fav"?"还没有收藏的题，点题目右上角「☆ 收藏」。":
+state.qview==="wrong"?"错题本是空的，继续保持！":"这里没有题目。")+"</div>";
+$("quiz-list").querySelectorAll("[data-q]").forEach(function(b){
+b.addEventListener("click",function(){
+var i=parseInt(b.dataset.q,10),o=parseInt(b.dataset.o,10);
+state.quiz[i]=o;
+if(o!==QUIZ[i].a)state.wrong[i]=true;else delete state.wrong[i];
+renderQuiz();updateHome()})});
+$("quiz-list").querySelectorAll("[data-fav]").forEach(function(b){
+b.addEventListener("click",function(){
+var i=parseInt(b.dataset.fav,10);
+if(state.fav[i])delete state.fav[i];else state.fav[i]=true;
+renderQuiz()})})}
+document.querySelectorAll("[data-qview]").forEach(function(b){
+b.addEventListener("click",function(){state.qview=b.dataset.qview;renderQuiz()})});
+$("btn-reset-quiz").addEventListener("click",function(){
+state.quiz={};state.wrong={};renderQuiz();updateHome();toast("练习进度已重置（收藏保留）")});
+
+/* 随机组卷自测 */
+var examTimerInt=null;
+function fmtTime(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
+$("btn-exam-start").addEventListener("click",function(){
+var pool=QUIZ.map(function(q,i){return i});
+for(var k=pool.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));
+var tmp=pool[k];pool[k]=pool[j];pool[j]=tmp}
+state.exam={ids:pool.slice(0,10),answers:{},left:600,done:false};
+$("exam-box").hidden=false;$("exam-result").innerHTML="";
+renderExam();
+clearInterval(examTimerInt);
+examTimerInt=setInterval(function(){
+if(!state.exam||state.exam.done){clearInterval(examTimerInt);return}
+state.exam.left--;$("exam-timer").textContent=fmtTime(Math.max(0,state.exam.left));
+if(state.exam.left<=0){clearInterval(examTimerInt);submitExam(true)}},1000);
+$("exam-box").scrollIntoView({behavior:"smooth"});
+toast("已抽 10 题，限时 10 分钟，开始！")});
+function renderExam(){
+$("exam-timer").textContent=fmtTime(state.exam.left);
+$("exam-list").innerHTML=state.exam.ids.map(function(i){return qCard(QUIZ[i],i,true)}).join("");
+$("exam-list").querySelectorAll("[data-q]").forEach(function(b){
+b.addEventListener("click",function(){
+if(state.exam.done)return;
+state.exam.answers[parseInt(b.dataset.q,10)]=parseInt(b.dataset.o,10);
+renderExam()})})}
+function submitExam(timeout){
+if(!state.exam||state.exam.done)return;
+state.exam.done=true;clearInterval(examTimerInt);
+var right=0;
+state.exam.ids.forEach(function(i){
+var a=state.exam.answers[i];
+if(a!=null){state.quiz[i]=a;
+if(a===QUIZ[i].a){right++;delete state.wrong[i]}else state.wrong[i]=true}});
+$("exam-result").innerHTML='<div class="notice" style="margin:6px 0 14px"><p><b>'+
+(timeout?"⏰ 时间到，自动交卷。":"交卷完成。")+"得分："+right+" / 10</b>"+
+(right>=8?"，状态很好，继续保持！":right>=5?"，不错，错题已进错题本，复盘一下解析。":
+"，别灰心，错题已进错题本，逐题看解析再练。")+"</p></div>"+
+state.exam.ids.map(function(i){var q=QUIZ[i],a=state.exam.answers[i];
+return '<div class="q"><div class="qmeta"><span class="tag info">'+esc(q.cat)+"</span></div><p>"+
+esc(q.q)+'</p><div class="explain show">'+
+(a==null?"未作答。":a===q.a?"✅ 答对。":"❌ 你选了 "+"ABCD"[a]+"。")+
+"正确答案："+"ABCD"[q.a]+". "+esc(q.opts[q.a])+"。"+esc(q.ex)+"</div></div>"}).join("");
+$("exam-list").innerHTML="";
+renderQuiz();updateHome();
+$("exam-result").scrollIntoView({behavior:"smooth"})}
+$("btn-exam-submit").addEventListener("click",function(){submitExam(false)});
+$("btn-exam-quit").addEventListener("click",function(){
+clearInterval(examTimerInt);state.exam=null;$("exam-box").hidden=true;toast("已放弃本次自测")});
+
+/* 模拟面试：站内问答练习，不联网 */
+var INTERVIEW={
+"HR":[
+{q:"请做一个自我介绍。",hint:"1–2 分钟，说清你是谁、有什么、为什么适合这个岗位。",
+points:["结构：学校专业背景 → 与岗位相关的经历亮点 → 为什么投这个岗位","只挑与岗位相关的 2–3 个亮点，每个带一个数字或结果","结尾落到意愿：希望加入的原因，一句话说清","不要背简历流水账，不要提与岗位无关的爱好堆砌"]},
+{q:"为什么想来我们公司？",hint:"提前查清公司业务和产品，把个人规划和岗位连起来。",
+points:["先讲公司：主营业务/产品哪一点吸引你，要具体","再讲岗位：这个岗位的工作内容与你的技能和规划如何匹配","最后讲期待：你希望在这里成长为什么样的人","忌：离家近、工资高、随便投的"]},
+{q:"你的优点和缺点是什么？",hint:"优点用例子证明，缺点真实但不碰岗位核心能力。",
+points:["优点：选 1–2 个与岗位相关的，用具体事例+结果证明","缺点：说真实但不致命的，如经验不足、公开表达紧张","关键补一句：你正在如何改进、已经有什么进展","忌：我没有缺点、我太追求完美了"]},
+{q:"讲一次你失败或受挫的经历。",hint:"落点在复盘和成长，不是甩锅。",
+points:["STAR 讲清：背景、你的任务、你做了什么、结果如何","诚实说清失败原因中你自己的部分","重点讲复盘：学到了什么，后来如何避免重演","语气平稳，展现抗压和反思能力"]},
+{q:"你的职业规划是什么？",hint:"应届生务实分阶段，和岗位成长路径对齐。",
+points:["1 年：熟悉业务、把岗位基础技能练扎实","2–3 年：独立负责模块/项目，成为团队骨干","更长期：往专业深度或带项目方向发展","与应聘岗位的成长路径挂钩，不要说干两年就跳槽"]},
+{q:"你能接受加班 / 出差吗？",hint:"表态配合 + 强调效率和安排。",
+points:["先明确表态：项目需要时可以配合","补充效率意识：会通过排优先级、提前沟通减少无效加班","如有真实限制（考研、家庭），诚实说明程度","不要一口拒绝，也不要无条件承诺天天加班"]},
+{q:"你对薪资有什么期望？",hint:"先调研市场，再给有依据的区间。",
+points:["提前了解该城市该岗位的校招薪资范围","给出区间而非单点，并说明依据（市场、岗位、自身情况）","表达弹性：更看重成长和平台，薪资可商量","不要报远高于市场的数字，也不要说随便"]}],
+"技术":[
+{q:"介绍一个你做过的项目，你负责哪部分？",hint:"讲清背景、职责、技术选择和结果。",
+points:["背景：项目解决什么问题、服务多少用户","职责：你具体负责的模块，不要把团队功劳全揽","行动：用了什么技术、为什么这样选、遇到什么难点","结果：量化指标（性能、用户数、排名、评分）"]},
+{q:"遇到过最难的 Bug 是什么，怎么解决的？",hint:"面试官看排查思路，不是看 Bug 本身。",
+points:["现象：什么情况下出现、影响范围","排查：如何复现、如何缩小范围、用了什么工具","根因：最终定位到的问题是什么","沉淀：之后如何避免（日志、测试、代码规范）"]},
+{q:"如何学习一门新技术？",hint:"用真实经历证明学习方法，而不是喊口号。",
+points:["举例：最近一次学新技术的具体过程","方法：官方文档/教程 → 动手小项目 → 在真实项目里用","验证：如何确认自己真的学会了（作品、输出、分享）","节奏：如何安排时间、遇到卡点怎么办"]},
+{q:"页面 / 接口很慢，你会怎么排查优化？",hint:"先定位再优化，分层说清。",
+points:["先测量：用工具确认慢在哪一层（网络、接口、渲染、数据库）","前端：资源体积、请求数量、缓存、懒加载","后端：慢查询、索引、缓存、接口合并","验证：优化前后对比数据，而不是凭感觉"]},
+{q:"和同事在技术方案上有分歧，怎么办？",hint:"用数据和目标对齐，而不是争输赢。",
+points:["先听对方方案的理由和约束","把分歧拆成可比较的维度：成本、性能、可维护性、工期","能做小验证的先验证，用数据说话","仍无法一致时请负责人裁决，并尊重最终决定"]},
+{q:"数据库查询很慢，常见原因和解法？",hint:"从索引、语句、数据量三层回答。",
+points:["没建索引或索引失效（函数、类型不一致、左模糊查询）","查询语句问题：全表扫描、深分页、N+1 查询","数据量大：分表分库、冷热分离、加缓存","先用执行计划定位，再对症处理"]},
+{q:"你如何保证代码质量？",hint:"从规范、测试、评审三方面说。",
+points:["编码规范与命名，提交前自测","关键逻辑写单元测试，边界情况覆盖","代码评审：主动请人看，也认真看别人的","线上问题复盘，把教训变成检查清单"]}],
+"产品运营":[
+{q:"如何提升一个产品的用户留存？",hint:"先分层定位流失，再给打法。",
+points:["先看数据：哪类用户、哪个环节流失最严重","新用户：优化首次体验，让用户尽快体验到核心价值","老用户：内容/功能更新、召回触达、激励体系","用 A/B 测试验证效果，看次日/7 日留存变化"]},
+{q:"某天核心数据突然下降 20%，你怎么排查？",hint:"先确认数据真假，再分维度定位。",
+points:["先确认：埋点、统计口径、系统故障等数据问题","分维度拆：渠道、版本、地区、人群，找下降集中在哪","查外部因素：竞品活动、节假日、平台规则变化","定位后给应对方案，并持续观察恢复情况"]},
+{q:"让你策划一次拉新活动，你会怎么做？",hint:"目标—人群—玩法—渠道—复盘，五步说清。",
+points:["目标：拉新数量、成本上限、转化要求先定清","人群：目标用户是谁、他们在哪、喜欢什么激励","玩法：门槛低、分享有动力、规则防作弊","渠道与复盘：投放节奏、数据监控、活动后复盘指标"]},
+{q:"怎么做竞品分析？",hint:"不是罗列功能，而是得出对自己有用的结论。",
+points:["选竞品：直接竞品 + 潜在替代品，说明选择理由","拆维度：定位、人群、核心功能、运营打法、商业模式","找差异：对方强在哪、弱在哪、用户吐槽什么","落结论：我们可借鉴什么、差异化机会在哪"]},
+{q:"用户提了很多需求，如何判断做不做？",hint:"需求背后是问题，先验证真伪和价值。",
+points:["先问为什么：需求背后的真实场景和痛点是什么","看规模与频次：多少用户、多久遇到一次","评估价值与成本：对核心指标的影响 vs 开发成本","小步验证：先用低成本方式测试，再决定是否做大"]},
+{q:"为一个新产品设计核心指标体系，你会怎么做？",hint:"一个北极星指标 + 过程指标拆解。",
+points:["先定北极星指标：最能代表产品核心价值的单一指标","按用户路径拆：获客、激活、留存、转化、收入","每个指标说清口径和数据来源","说明指标之间如何互相制衡，避免只追单一数字"]},
+{q:"内容打开率持续走低，可能是什么原因？",hint:"从标题、人群、渠道、内容本身分层排查。",
+points:["标题与封面：是否击中用户痛点、有没有疲劳感","推送人群与时间：是否推给了对的人、对的时间","渠道变化：平台推荐规则、竞争内容变多","内容质量：选题重复、价值感下降，用数据逐项验证"]}]};
+var IV_CHECKS=["结论先行，不绕弯子","有具体例子","有数字或结果","紧扣应聘岗位","篇幅适中（150–400 字）"];
+function ivKey(){return state.ivCat+"|"+state.ivIdx}
+function renderIvCats(){
+$("iv-cats").innerHTML=Object.keys(INTERVIEW).map(function(c){
+var done=INTERVIEW[c].filter(function(q,i){return state.interviews[c+"|"+i]}).length;
+return '<button class="cat'+(state.ivCat===c?" active":"")+'" data-ivcat="'+c+'">'+
+c+"面试 "+done+"/"+INTERVIEW[c].length+"</button>"}).join("");
+$("iv-cats").querySelectorAll("[data-ivcat]").forEach(function(b){
+b.addEventListener("click",function(){state.ivCat=b.dataset.ivcat;state.ivIdx=0;renderInterview()})})}
+function renderInterview(){
+renderIvCats();
+var list=INTERVIEW[state.ivCat],item=list[state.ivIdx];
+$("iv-question").textContent=item.q;
+$("iv-hint").textContent="💡 "+item.hint;
+$("iv-pos").textContent=state.ivCat+" · 第 "+(state.ivIdx+1)+" / "+list.length+" 题";
+var saved=state.interviews[ivKey()];
+$("iv-answer").value=saved?saved.text:"";
+updateIvCount();
+$("iv-framework").hidden=true;
+var total=Object.keys(state.interviews).length;
+var all=Object.keys(INTERVIEW).reduce(function(n,c){return n+INTERVIEW[c].length},0);
+$("iv-done").textContent="已练习 "+total+" / "+all+" 题";
+renderIvChecks(saved?saved.checks:[])}
+function updateIvCount(){
+var n=$("iv-answer").value.trim().length;
+$("iv-count").textContent=n+" 字"+(n===0?"":n<150?"（偏短，再展开一点）":
+n<=400?"（篇幅合适）":"（偏长，试着精简）")}
+$("iv-answer").addEventListener("input",updateIvCount);
+$("btn-iv-random").addEventListener("click",function(){
+var cats=Object.keys(INTERVIEW);
+state.ivCat=cats[Math.floor(Math.random()*cats.length)];
+state.ivIdx=Math.floor(Math.random()*INTERVIEW[state.ivCat].length);
+renderInterview();toast("抽到一道"+state.ivCat+"题，先自己写")});
+$("btn-iv-prev").addEventListener("click",function(){
+var n=INTERVIEW[state.ivCat].length;
+state.ivIdx=(state.ivIdx-1+n)%n;renderInterview()});
+$("btn-iv-next").addEventListener("click",function(){
+state.ivIdx=(state.ivIdx+1)%INTERVIEW[state.ivCat].length;renderInterview()});
+function renderIvChecks(on){
+$("iv-checks").innerHTML=IV_CHECKS.map(function(c,i){
+return '<button class="check-btn'+(on&&on[i]?" on":"")+'" data-check="'+i+'">'+
+(on&&on[i]?"✅ ":"○ ")+esc(c)+"</button>"}).join("");
+var done=(on||[]).filter(Boolean).length;
+$("iv-score").textContent=done?("自评做到 "+done+" / "+IV_CHECKS.length+" 项"+
+(done===IV_CHECKS.length?"，这道题准备得很完整，读出声练两遍。":"，没做到的地方补进回答里再保存。")):"";
+$("iv-checks").querySelectorAll("[data-check]").forEach(function(b){
+b.addEventListener("click",function(){
+var saved=state.interviews[ivKey()]||{text:$("iv-answer").value,checks:[]};
+saved.text=$("iv-answer").value;
+saved.checks=saved.checks||[];
+var i=parseInt(b.dataset.check,10);
+saved.checks[i]=!saved.checks[i];
+state.interviews[ivKey()]=saved;
+renderIvChecks(saved.checks);renderIvCats();
+var total=Object.keys(state.interviews).length;
+var all=Object.keys(INTERVIEW).reduce(function(n,c){return n+INTERVIEW[c].length},0);
+$("iv-done").textContent="已练习 "+total+" / "+all+" 题"})})}
+$("btn-iv-framework").addEventListener("click",function(){
+var item=INTERVIEW[state.ivCat][state.ivIdx];
+$("iv-points").innerHTML=item.points.map(function(p){return "<li>"+esc(p)+"</li>"}).join("");
+$("iv-framework").hidden=false;
+$("iv-framework").scrollIntoView({behavior:"smooth",block:"start"})});
+$("btn-iv-save").addEventListener("click",function(){
+var text=$("iv-answer").value.trim();
+if(text.length<20){toast("先写下你的回答（至少 20 字）再保存");return}
+var saved=state.interviews[ivKey()]||{checks:[]};
+saved.text=text;saved.date=todayStr();
+state.interviews[ivKey()]=saved;
+renderInterview();$("iv-framework").hidden=false;
+toast("本题作答已保存，导出数据时一起带走")});
+$("btn-iv-copy").addEventListener("click",function(){
+var text=$("iv-answer").value.trim();
+if(!text){toast("还没有写回答");return}
+copyText(""+INTERVIEW[state.ivCat][state.ivIdx].q+"\n"+text)});
+
+/* 校招时间表 */
+var MONTHS=[
+{m:1,tags:["春招预热","实习"],text:"春招陆续开启预热，寒假实习在岗；复盘秋招，补简历短板。"},
+{m:2,tags:["春招开启"],text:"春招正式开启，网申密集开放；暑期实习开始放出岗位。"},
+{m:3,tags:["春招高峰","暑期实习"],text:"「金三」春招高峰，笔试面试集中；暑期实习网申高峰期。"},
+{m:4,tags:["春招补录","暑期实习"],text:"春招进入补录，暑期实习面试集中，抓紧确认实习 Offer。"},
+{m:5,tags:["暑期实习冲刺"],text:"暑期实习最后冲刺；秋招提前批的消息开始出现，提前准备简历。"},
+{m:6,tags:["实习入职","秋招提前批"],text:"暑期实习入职；部分大厂秋招提前批开启，免笔试机会别错过。"},
+{m:7,tags:["秋招提前批"],text:"秋招提前批集中开放，岗位多、竞争相对小，务必投递。"},
+{m:8,tags:["秋招正式批"],text:"秋招正式批大规模开启，网申量最大，逐个公司盯截止日期。"},
+{m:9,tags:["秋招高峰"],text:"「金九」笔试面试最密集，提前刷题、模拟面试，排好时间表。"},
+{m:10,tags:["面试集中","Offer"],text:"终面与 Offer 集中发放，比较薪资构成与岗位后再签三方。"},
+{m:11,tags:["秋招补录"],text:"秋招补录与第二批岗位，没拿到 Offer 的同学重点盯这一波。"},
+{m:12,tags:["秋招收尾","春招预热"],text:"秋招收尾，春招预热开启；复盘面试表现，为春招做准备。"}];
+function renderMonths(){
+var now=new Date().getMonth()+1;
+$("month-grid").innerHTML=MONTHS.map(function(x){
+return '<div class="month'+(x.m===now?" now":"")+'"><b>'+x.m+" 月</b>"+
+(x.m===now?' <span class="tag warn">本月</span>':"")+
+'<div class="chips" style="margin:7px 0 0">'+x.tags.map(function(t){
+return '<span class="tag ok">'+esc(t)+"</span>"}).join("")+"</div>"+
+"<p>"+esc(x.text)+"</p></div>"}).join("")}
+function daysLeft(dateStr){
+var t=new Date();t.setHours(0,0,0,0);
+var d=new Date(dateStr+"T00:00:00");
+return Math.round((d-t)/86400000)}
+function renderDeadlines(){
+var box=$("deadline-list");
+if(!state.deadlines.length){
+box.innerHTML='<div class="empty">还没有提醒。把心仪公司的网申截止日期加进来，别错过。</div>';return}
+var sorted=state.deadlines.slice().sort(function(a,b){
+if(!!a.done!==!!b.done)return a.done?1:-1;
+return a.date<b.date?-1:1});
+box.innerHTML=sorted.map(function(d){
+var left=daysLeft(d.date);
+var tag=d.done?'<span class="tag ok">已完成</span>':
+left<0?'<span class="tag miss">已过期 '+(-left)+' 天</span>':
+left===0?'<span class="tag miss">就是今天</span>':
+left<=3?'<span class="tag warn">还剩 '+left+' 天</span>':
+'<span class="tag info">还剩 '+left+' 天</span>';
+return '<div class="deadline'+(d.done?" done":"")+'">'+
+'<div class="grow"><b>'+esc(d.title)+'</b> <span class="tag violet">'+esc(d.type)+'</span> '+tag+
+'<small>'+esc(d.date)+(d.note?' · '+esc(d.note):'')+'</small></div>'+
+'<button class="btn ghost small" data-dact="done" data-id="'+d.id+'">'+(d.done?"恢复":"标记完成")+'</button>'+
+'<button class="btn ghost small" data-dact="del" data-id="'+d.id+'">删除</button></div>'}).join("");
+box.querySelectorAll("[data-dact]").forEach(function(b){
+var d=state.deadlines.filter(function(x){return x.id===parseInt(b.dataset.id,10)})[0];
+if(!d)return;
+b.addEventListener("click",function(){
+if(b.dataset.dact==="del"){state.deadlines=state.deadlines.filter(function(x){return x.id!==d.id});
+toast("提醒已删除")}
+else{d.done=!d.done;toast(d.done?"已标记完成，干得漂亮":"已恢复为待办")}
+renderDeadlines()})})}
+$("btn-add-deadline").addEventListener("click",function(){
+var title=$("d-title").value.trim(),date=$("d-date").value;
+if(!title){toast("先填事项名称，如：某某公司网申截止");return}
+if(!date){toast("请选择日期");return}
+state.deadlines.push({id:++dlSeq,title:title,date:date,
+type:$("d-type").value,note:$("d-note").value.trim(),done:false});
+$("d-title").value="";$("d-note").value="";
+renderDeadlines();
+toast("提醒已添加："+title+"（"+date+"）")});
+$("btn-export-ics").addEventListener("click",function(){
+var list=state.deadlines.filter(function(d){return!d.done});
+if(!list.length){toast("还没有未完成的提醒，先添加");return}
+function icsEsc(t){return String(t).replace(/\\/g,"\\\\").replace(/,/g,"\\,").replace(/;/g,"\\;")}
+var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//入职吧//校招提醒//CN"];
+list.forEach(function(d){
+var ymd=d.date.replace(/-/g,"");
+var next=new Date(d.date+"T00:00:00");next.setDate(next.getDate()+1);
+var nymd=next.getFullYear()+("0"+(next.getMonth()+1)).slice(-2)+("0"+next.getDate()).slice(-2);
+lines.push("BEGIN:VEVENT","UID:ruzhiba-"+d.id+"-"+ymd,
+"DTSTART;VALUE=DATE:"+ymd,"DTEND;VALUE=DATE:"+nymd,
+"SUMMARY:"+icsEsc(""+d.title),
+(d.note?"DESCRIPTION:"+icsEsc(d.note):"DESCRIPTION:入职吧校招提醒"),
+"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY",
+"DESCRIPTION:"+icsEsc(d.title+" 明天到期"),"END:VALARM","END:VEVENT")});
+lines.push("END:VCALENDAR");
+download("入职吧-校招提醒.ics",lines.join("\r\n"),"text/calendar;charset=utf-8");
+toast("日历文件已导出，导入手机日历即可提前一天提醒")});
+
+
+/* 初始化 */
+[{company:"示例公司甲",title:"前端开发实习生",city:"广州",salary:"150-200元/天",source:"BOSS直聘",url:"",example:true,score:82},
+{company:"示例公司乙",title:"数据分析实习生",city:"深圳",salary:"200元/天",source:"牛客",url:"",example:true,score:64}
+].forEach(function(j){j.id=++jobSeq;j.status="待投递";j.addedAt=todayStr();j.appliedAt="";
+j.greet=makeGreeting(j.company,j.title);state.jobs.push(j)});
+renderJobs();renderQuiz();renderVersions();renderMonths();renderDeadlines();renderInterview();updateHome();
+</script>
+</body>
+</html>
